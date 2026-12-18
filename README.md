@@ -24,3 +24,9 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 - `assets/css/style.css`: token di design (colori, font, spaziature) in `:root`
 - `assets/js/main.js`: dati di settori, criticità e sistemi in cima al file (oggetti `SECTORS`, `PROBLEMS`, `SYS`)
 - Font: Archivo e JetBrains Mono (licenza OFL); smooth scroll: Lenis (MIT)
+
+## Hero 3D (parete esagonale)
+- `src/hexwall.js` è il sorgente (Three.js); `assets/js/hexwall.js` è il bundle già pronto, caricato come script classico (funziona anche aprendo il file in locale).
+- Per ricompilarlo: `npm i three esbuild` e poi
+  `npx esbuild src/hexwall.js --bundle --format=iife --minify --outfile=assets/js/hexwall.js`
+- Senza WebGL la pagina torna in automatico alla mappa topografica 2D.

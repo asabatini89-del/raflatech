@@ -184,7 +184,7 @@
       const t = e.target.closest('a,button,[role=tab],select,input,textarea,.stage-view');
       cursor.classList.toggle('hover', !!t && !t.matches('input,textarea,select'));
       cursor._lab = t ? (t.dataset.cursor || (t.matches('.stage-view') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
-        (e.target.closest('.hero') ? 'CLIC · WAYPOINT' : null);
+        (e.target.closest('.hero') ? 'CLIC · IMPULSO' : null);
     });
     $$('.magnetic').forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -237,7 +237,17 @@
     };
   }
 
-  const hero = (() => {
+  /* Parete esagonale WebGL (assets/js/hexwall.js); la topografia 2D resta come ripiego */
+  const NOOP = { draw() {}, resize() {} };
+  const wall = window.RaflaHexWall ? window.RaflaHexWall.init({ canvas: $('#heroCanvas'), host: $('.hero'), reduce }) : null;
+  if (wall) {
+    const sec = $('.hero'), cvs = $('#heroCanvas');
+    const setC = e => { const r = cvs.getBoundingClientRect(); $('#coords').textContent =
+      `${(43.1302 + (0.5 - (e.clientY - r.top) / r.height) * 0.05).toFixed(4)}°N ${(13.5362 + ((e.clientX - r.left) / r.width - 0.5) * 0.08).toFixed(4)}°E`; };
+    sec.addEventListener('pointermove', setC, { passive: true });
+    sec.addEventListener('pointerdown', setC);
+  }
+  const hero = wall ? NOOP : (() => {
     const cv = $('#heroCanvas'), sec = $('.hero');
     const ctx = cv.getContext('2d');
     const noise = makeNoise3D();

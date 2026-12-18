@@ -105,7 +105,7 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
 
 /* layout */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
-.section{position:relative;padding:clamp(96px,13vw,180px) 0}
+.section{position:relative;padding:clamp(80px,10vw,150px) 0}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(36px,5vw,64px)}
 .sec-head .rule{flex:1;height:1px;background:var(--line2);transform-origin:0;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .sec-head.in .rule{transform:none}
@@ -124,8 +124,9 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
 .hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;touch-action:pan-y}
 .hero-vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(120% 90% at 70% 45%,transparent 30%,rgba(7,9,10,.75) 75%,var(--bg) 100%),
-  linear-gradient(180deg,rgba(7,9,10,.6) 0%,transparent 22%,transparent 70%,var(--bg) 100%)}
+  linear-gradient(90deg,rgba(7,9,10,.88) 0%,rgba(7,9,10,.55) 34%,transparent 62%),
+  radial-gradient(130% 100% at 70% 45%,transparent 40%,rgba(7,9,10,.6) 80%,var(--bg) 100%),
+  linear-gradient(180deg,rgba(7,9,10,.55) 0%,transparent 20%,transparent 72%,var(--bg) 100%)}
 .hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:0;padding:calc(var(--nav) + 40px) var(--pad) 24px;max-width:var(--maxw);width:100%;margin:0 auto;pointer-events:none}
 .hero-inner a,.hero-inner button{pointer-events:auto}
 .hero-copy{position:relative;z-index:3}
@@ -227,7 +228,7 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
 .scope-num{font-stretch:125%;font-weight:800;font-size:64px;fill:var(--text);letter-spacing:-.02em}
 .scope-lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;fill:var(--accent)}
 .scope-caption{margin-top:18px;display:flex;justify-content:space-between;color:var(--dim)}
-.problem{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:56px 0;border-top:1px solid var(--line);transition:opacity .6s}
+.problem{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:56px 0;border-top:1px solid var(--line);transition:opacity .6s}
 .js .problem{opacity:.28}
 .js .problem.on{opacity:1}
 .problem-head{display:flex;gap:16px;align-items:baseline}
@@ -440,7 +441,7 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
   .stat:nth-child(3){border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .sectors{height:auto!important}
-  .sectors-sticky{position:relative;height:auto;padding-top:clamp(96px,13vw,180px);padding-bottom:40px}
+  .sectors-sticky{position:relative;height:auto;padding-top:clamp(80px,10vw,150px);padding-bottom:40px}
   .sectors-top{flex-direction:column;align-items:flex-start}
   .sectors-meter{width:100%}
   .sectors-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px;scroll-padding:0 var(--pad)}
