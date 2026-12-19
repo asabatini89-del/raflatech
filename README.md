@@ -48,3 +48,10 @@ In `index.html` CSS e JS hanno un parametro `?v=...`: a ogni modifica di quei fi
 ## Logo e colore
 - Logo monocromo: il simbolo prende il colore del testo (bianco su scuro, nero su chiaro).
 - Il giallo #F2C230 è solo colore di segnale: pulsanti, stato attivo, radar, marcature. Al massimo il 5% della superficie.
+
+## Versione 2 (grafica pulita)
+Cartella `v2/`, online su `/raflatech/v2/`. La versione 1 resta invariata nella radice.
+- Sezioni chiare e scure alternate, meno effetti, immagini grandi.
+- Usa font, video e immagini di `assets/` (percorsi `../assets/`); file propri in `v2/` (`v2.css`, `v2.js`, `img/`).
+- Le immagini dei settori sono render Rafla su fondo "studio": per usare una foto vera sostituire l'`<img>` e aggiungere la classe `photo` al `<figure>`.
+- Dopo modifiche a CSS o JS aggiornare `?v=` nei link di `v2/index.html`.
