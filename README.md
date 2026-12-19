@@ -1,16 +1,16 @@
-# Rafla Tech — bozza sito web (v0.1)
+# Rafla Tech — bozza sito web (v0.2)
 
 Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, script e immagini sono in `assets/`.
 
 ## Struttura della pagina
-1. Hero interattivo: mappa topografica che reagisce a mouse e tocco, radar, clic o tap = waypoint di una rotta
-2. Settori: scorrimento orizzontale "agganciato" (swipe su mobile)
-3. Problemi: 5 criticità con radar che segue lo scroll
-4. Configuratore di missione: settore × criticità → loadout consigliato → precompila il form
-5. Sistemi: catalogo con specifiche dalle schede tecniche (tab, trascinamento, frecce da tastiera)
-6. Credenziali: ISO 9001, conformità, progetti R&S
-7. Metodo: 4 fasi
-8. Contatti: form commerciale qualificato (settore, criticità, ruolo)
+1. Hero: parete 3D di celle esagonali che reagisce a mouse e tocco (clic o tap = onda d'urto)
+2. Manifesto: frase che si accende parola per parola con lo scroll, più i tre pilastri aria · terra · centrale
+3. Settori: alveare 3D di 6 esagoni; lo scroll (o il tocco) cambia settore
+4. Problemi: 5 colonne che si espandono, "Oggi" → "Con Rafla"
+5. Configuratore di missione: settore × criticità → loadout consigliato → precompila il form
+6. Sistemi: showroom con piattaforma esagonale, miniature, trascinamento e frecce
+7. Credenziali e metodo: griglia a riquadri (R&S, ISO 9001, brevetto, conformità) e 4 fasi
+8. Contatti: la parete esagonale torna come sfondo del form
 
 ## Da completare prima della pubblicazione
 - Form: non è collegato a un backend o a un CRM (mostra solo il messaggio di conferma)
@@ -29,4 +29,5 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 - `src/hexwall.js` è il sorgente (Three.js); `assets/js/hexwall.js` è il bundle già pronto, caricato come script classico (funziona anche aprendo il file in locale).
 - Per ricompilarlo: `npm i three esbuild` e poi
   `npx esbuild src/hexwall.js --bundle --format=iife --minify --outfile=assets/js/hexwall.js`
-- Senza WebGL la pagina torna in automatico alla mappa topografica 2D.
+- Lo stesso modulo è usato due volte: hero e sezione contatti.
+- Senza WebGL hero e contatti mostrano uno sfondo statico.

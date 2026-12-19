@@ -181,10 +181,10 @@
     root.classList.add('has-cursor');
     addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = true; }, { passive: true });
     document.addEventListener('pointerover', e => {
-      const t = e.target.closest('a,button,[role=tab],select,input,textarea,.stage-view');
+      const t = e.target.closest('a,button,[role=tab],select,input,textarea,.show-stage,.hx:not(.core)');
       cursor.classList.toggle('hover', !!t && !t.matches('input,textarea,select'));
-      cursor._lab = t ? (t.dataset.cursor || (t.matches('.stage-view') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
-        (e.target.closest('.hero') ? 'CLIC · IMPULSO' : null);
+      cursor._lab = t ? (t.dataset.cursor || (t.matches('.show-stage') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
+        (e.target.closest('.hero') || (e.target.closest('.contact') && !e.target.closest('.form')) ? 'CLIC · IMPULSO' : null);
     });
     $$('.magnetic').forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -212,212 +212,17 @@
     if (cLabel.textContent !== lab) cLabel.textContent = lab;
   }
 
-  /* ================= HERO CANVAS ================= */
-  function makeNoise3D(seed = 11) {
-    const g = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
-    const p = new Uint8Array(256); for (let i = 0; i < 256; i++) p[i] = i;
-    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t; }
-    const perm = new Uint8Array(512), pm = new Uint8Array(512);
-    for (let i = 0; i < 512; i++) { perm[i] = p[i & 255]; pm[i] = perm[i] % 12; }
-    const F3 = 1 / 3, G3 = 1 / 6;
-    const c = (gi, x, y, z) => { let t = 0.6 - x * x - y * y - z * z; if (t < 0) return 0; t *= t; const q = g[gi]; return t * t * (q[0] * x + q[1] * y + q[2] * z); };
-    return (x, y, z) => {
-      const s2 = (x + y + z) * F3; const i = Math.floor(x + s2), j = Math.floor(y + s2), k = Math.floor(z + s2);
-      const t = (i + j + k) * G3; const x0 = x - (i - t), y0 = y - (j - t), z0 = z - (k - t);
-      let i1, j1, k1, i2, j2, k2;
-      if (x0 >= y0) { if (y0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=1;k2=0; } else if (x0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=0;k2=1; } else { i1=0;j1=0;k1=1;i2=1;j2=0;k2=1; } }
-      else { if (y0 < z0) { i1=0;j1=0;k1=1;i2=0;j2=1;k2=1; } else if (x0 < z0) { i1=0;j1=1;k1=0;i2=0;j2=1;k2=1; } else { i1=0;j1=1;k1=0;i2=1;j2=1;k2=0; } }
-      const ii = i & 255, jj = j & 255, kk = k & 255;
-      return 32 * (
-        c(pm[ii + perm[jj + perm[kk]]], x0, y0, z0) +
-        c(pm[ii + i1 + perm[jj + j1 + perm[kk + k1]]], x0 - i1 + G3, y0 - j1 + G3, z0 - k1 + G3) +
-        c(pm[ii + i2 + perm[jj + j2 + perm[kk + k2]]], x0 - i2 + 2 * G3, y0 - j2 + 2 * G3, z0 - k2 + 2 * G3) +
-        c(pm[ii + 1 + perm[jj + 1 + perm[kk + 1]]], x0 - 1 + 3 * G3, y0 - 1 + 3 * G3, z0 - 1 + 3 * G3));
-    };
-  }
-
-  /* Parete esagonale WebGL (assets/js/hexwall.js); la topografia 2D resta come ripiego */
-  const NOOP = { draw() {}, resize() {} };
-  const wall = window.RaflaHexWall ? window.RaflaHexWall.init({ canvas: $('#heroCanvas'), host: $('.hero'), reduce }) : null;
-  if (wall) {
+  /* ================= HEX WALLS (WebGL, assets/js/hexwall.js) ================= */
+  const HW = window.RaflaHexWall;
+  const heroWall = HW ? HW.init({ canvas: $('#heroCanvas'), host: $('.hero'), reduce }) : null;
+  const ctaWall = HW && heroWall ? HW.init({ canvas: $('#ctaCanvas'), host: $('.contact'), reduce, center: [4.2, 0.6], glowBoost: 0.85, tiltOnScroll: false }) : null;
+  if (!heroWall) root.classList.add('no-webgl');
+  (() => {
     const sec = $('.hero'), cvs = $('#heroCanvas');
     const setC = e => { const r = cvs.getBoundingClientRect(); $('#coords').textContent =
       `${(43.1302 + (0.5 - (e.clientY - r.top) / r.height) * 0.05).toFixed(4)}°N ${(13.5362 + ((e.clientX - r.left) / r.width - 0.5) * 0.08).toFixed(4)}°E`; };
     sec.addEventListener('pointermove', setC, { passive: true });
     sec.addEventListener('pointerdown', setC);
-  }
-  const hero = wall ? NOOP : (() => {
-    const cv = $('#heroCanvas'), sec = $('.hero');
-    const ctx = cv.getContext('2d');
-    const noise = makeNoise3D();
-    const LV = [-0.6, -0.45, -0.3, -0.15, 0, 0.15, 0.3, 0.45, 0.6, 0.75];
-    let W = 0, H = 0, cell = 16, cols = 0, rows = 0, F = null, visible = true;
-    const lens = { x: 0, y: 0, tx: 0, ty: 0, user: false, str: 0 };
-    const pings = [], wps = [];
-    let ang = 0, last = performance.now();
-    const tracks = [
-      { id: 'UAS-02', f: t => [0.12 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.09)), 0.30 + 0.10 * Math.sin(t * 0.17 + 1)], trail: [], flash: 0 },
-      { id: 'UGV-01', f: t => [0.30 + 0.12 * Math.sin(t * 0.06 + 2), 0.78 + 0.05 * Math.cos(t * 0.11)], trail: [], flash: 0 },
-      { id: 'VTOL-03', f: t => [0.62 + 0.30 * Math.sin(t * 0.05 + 4), 0.18 + 0.08 * Math.cos(t * 0.07)], trail: [], flash: 0 }
-    ];
-    function resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 1.75);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cell = W < 700 ? 14 : 17;
-      cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
-      F = new Float32Array(cols * rows);
-      if (!lens.user) { lens.x = lens.tx = W * 0.7; lens.y = lens.ty = H * 0.5; }
-    }
-    function origin() { return desk() ? [W * 0.69, H * 0.48] : [W * 0.5, H * 0.3]; }
-    function field(t) {
-      const z = t * 0.045, bx = lens.x, by = lens.y, R2 = (desk() ? 150 : 110) ** 2, bs = 0.55 * lens.str;
-      for (let j = 0; j < rows; j++) {
-        const y = j * cell;
-        for (let i = 0; i < cols; i++) {
-          const x = i * cell;
-          let v = noise(x * 0.0021, y * 0.0021, z) * 0.85 + noise(x * 0.0062 + 40, y * 0.0062, z * 1.6) * 0.22;
-          const dx = x - bx, dy = y - by;
-          v += bs * Math.exp(-(dx * dx + dy * dy) / R2);
-          F[j * cols + i] = v;
-        }
-      }
-    }
-    function contours() {
-      const minor = new Path2D(), major = new Path2D();
-      for (let L = 0; L < LV.length; L++) {
-        const l = LV[L], P = (L % 3 === 1) ? major : minor;
-        for (let j = 0; j < rows - 1; j++) {
-          const y0 = j * cell, r0 = j * cols, r1 = r0 + cols;
-          for (let i = 0; i < cols - 1; i++) {
-            const a = F[r0 + i], b = F[r0 + i + 1], c = F[r1 + i + 1], d = F[r1 + i];
-            const idx = (a > l ? 8 : 0) | (b > l ? 4 : 0) | (c > l ? 2 : 0) | (d > l ? 1 : 0);
-            if (idx === 0 || idx === 15) continue;
-            const x0 = i * cell;
-            const T = () => [x0 + cell * (l - a) / (b - a), y0];
-            const R = () => [x0 + cell, y0 + cell * (l - b) / (c - b)];
-            const B = () => [x0 + cell * (l - d) / (c - d), y0 + cell];
-            const Lf = () => [x0, y0 + cell * (l - a) / (d - a)];
-            const seg = (p, q) => { P.moveTo(p[0], p[1]); P.lineTo(q[0], q[1]); };
-            switch (idx) {
-              case 1: case 14: seg(Lf(), B()); break;
-              case 2: case 13: seg(B(), R()); break;
-              case 3: case 12: seg(Lf(), R()); break;
-              case 4: case 11: seg(T(), R()); break;
-              case 6: case 9: seg(T(), B()); break;
-              case 7: case 8: seg(Lf(), T()); break;
-              case 5: seg(Lf(), T()); seg(B(), R()); break;
-              case 10: seg(T(), R()); seg(Lf(), B()); break;
-            }
-          }
-        }
-      }
-      return [minor, major];
-    }
-    const toCoord = (x, y) => `${(43.1302 + (0.5 - y / H) * 0.05).toFixed(4)}°N ${(13.5362 + (x / W - 0.5) * 0.08).toFixed(4)}°E`;
-
-    function draw(now) {
-      if (!visible || !W) return;
-      const dt = Math.min(64, now - last) / 1000; last = now;
-      const t = now / 1000;
-      // lens target: pointer or autopilot
-      if (!lens.user) { lens.tx = W * (0.62 + 0.18 * Math.sin(t * 0.32)); lens.ty = H * (0.48 + 0.16 * Math.sin(t * 0.47 + 1)); }
-      lens.x = lerp(lens.x, lens.tx, 0.12); lens.y = lerp(lens.y, lens.ty, 0.12);
-      lens.str = lerp(lens.str, lens.user ? 1 : 0.55, 0.05);
-
-      ctx.clearRect(0, 0, W, H);
-      field(t);
-      const [minor, major] = contours();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(214,226,214,0.055)'; ctx.stroke(minor);
-      ctx.strokeStyle = 'rgba(214,226,214,0.12)'; ctx.stroke(major);
-      const lr = desk() ? 260 : 170;
-      const g = ctx.createRadialGradient(lens.x, lens.y, 0, lens.x, lens.y, lr);
-      g.addColorStop(0, 'rgba(242,194,48,0.75)'); g.addColorStop(0.55, 'rgba(242,194,48,0.18)'); g.addColorStop(1, 'rgba(242,194,48,0)');
-      ctx.strokeStyle = g; ctx.stroke(major); ctx.globalAlpha = 0.6; ctx.stroke(minor); ctx.globalAlpha = 1;
-
-      // tick grid
-      ctx.strokeStyle = 'rgba(214,226,214,0.12)';
-      ctx.beginPath();
-      for (let x = 60; x < W; x += 120) for (let y = 60; y < H; y += 120) { ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y); ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3); }
-      ctx.stroke();
-
-      // radar
-      const [ox, oy] = origin();
-      ang = (ang + dt * 0.75) % (Math.PI * 2);
-      const wedge = 0.85, RR = Math.hypot(W, H);
-      if (ctx.createConicGradient) {
-        const cg = ctx.createConicGradient(ang - wedge, ox, oy);
-        const k = wedge / (Math.PI * 2);
-        cg.addColorStop(0, 'rgba(242,194,48,0)'); cg.addColorStop(k * 0.999, 'rgba(242,194,48,0.10)'); cg.addColorStop(k, 'rgba(242,194,48,0)'); cg.addColorStop(1, 'rgba(242,194,48,0)');
-        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(ox, oy, RR, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.strokeStyle = 'rgba(242,194,48,0.35)'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang) * RR, oy + Math.sin(ang) * RR); ctx.stroke();
-      ctx.setLineDash([2, 6]); ctx.strokeStyle = 'rgba(214,226,214,0.14)';
-      for (const r of [140, 280, 420, 560]) { ctx.beginPath(); ctx.arc(ox, oy, r, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.setLineDash([]);
-
-      // tracks
-      ctx.font = '500 10px "JB Mono", monospace';
-      for (const tr of tracks) {
-        const [nx, ny] = tr.f(t); const x = nx * W, y = ny * H;
-        if (!tr.lt || now - tr.lt > 180) { tr.trail.push([x, y]); if (tr.trail.length > 36) tr.trail.shift(); tr.lt = now; }
-        let a = Math.atan2(y - oy, x - ox); if (a < 0) a += Math.PI * 2;
-        let d = ang - a; if (d < 0) d += Math.PI * 2;
-        if (d < 0.08) tr.flash = 1;
-        tr.flash = Math.max(0, tr.flash - dt * 0.6);
-        const al = 0.35 + 0.65 * tr.flash;
-        ctx.fillStyle = `rgba(214,226,214,${0.25 * al})`;
-        tr.trail.forEach((p, i) => { if (i % 2 === 0) ctx.fillRect(p[0] - 0.75, p[1] - 0.75, 1.5, 1.5); });
-        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
-        ctx.strokeStyle = `rgba(242,194,48,${al})`; ctx.lineWidth = 1.2; ctx.strokeRect(-4, -4, 8, 8);
-        ctx.restore();
-        ctx.fillStyle = `rgba(232,235,229,${0.3 + 0.5 * tr.flash})`;
-        ctx.fillText(tr.id, x + 10, y - 8);
-      }
-
-      // waypoints route
-      if (wps.length) {
-        ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(242,194,48,0.7)'; ctx.beginPath();
-        wps.forEach((w, i) => i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y)); ctx.stroke(); ctx.setLineDash([]);
-        wps.forEach((w, i) => {
-          ctx.strokeStyle = '#F2C230'; ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.arc(w.x, w.y, 6, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(w.x - 12, w.y); ctx.lineTo(w.x - 8, w.y); ctx.moveTo(w.x + 8, w.y); ctx.lineTo(w.x + 12, w.y);
-          ctx.moveTo(w.x, w.y - 12); ctx.lineTo(w.x, w.y - 8); ctx.moveTo(w.x, w.y + 8); ctx.lineTo(w.x, w.y + 12); ctx.stroke();
-          ctx.fillStyle = 'rgba(242,194,48,0.95)'; ctx.fillText(`WP-0${i + 1}`, w.x + 14, w.y - 6);
-          ctx.fillStyle = 'rgba(232,235,229,0.55)'; ctx.fillText(w.c, w.x + 14, w.y + 8);
-        });
-        ctx.lineWidth = 1;
-      }
-      for (let i = pings.length - 1; i >= 0; i--) {
-        const p = pings[i], k = (now - p.t) / 1100;
-        if (k >= 1) { pings.splice(i, 1); continue; }
-        ctx.strokeStyle = `rgba(242,194,48,${0.8 * (1 - k)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 8 + k * 120, 0, Math.PI * 2); ctx.stroke();
-      }
-    }
-
-    function local(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-    sec.addEventListener('pointermove', e => {
-      const [x, y] = local(e); lens.tx = x; lens.ty = y; lens.user = true;
-      $('#coords').textContent = toCoord(x, y);
-    }, { passive: true });
-    sec.addEventListener('pointerleave', () => { lens.user = false; });
-    sec.addEventListener('pointerdown', e => {
-      if (e.target.closest('a,button')) return;
-      const [x, y] = local(e);
-      lens.tx = x; lens.ty = y; lens.user = true;
-      pings.push({ x, y, t: performance.now() });
-      wps.push({ x, y, c: toCoord(x, y) }); if (wps.length > 5) wps.shift();
-      $('#coords').textContent = toCoord(x, y);
-    });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(sec);
-    addEventListener('resize', resize);
-    resize();
-    return { draw, resize };
   })();
 
   /* ================= HERO SCROLL / PARALLAX ================= */
@@ -446,74 +251,129 @@
     mq.style.transform = `translate3d(${mqX}px,0,0)`;
   }
 
-  /* ================= SECTORS (pinned horizontal) ================= */
-  const secWrap = $('#settori'), secTrack = $('#sectorsTrack'), secCards = $$('.sector', secTrack);
-  secCards.forEach((c, k) => {
-    const h = $('.sector-name', c); h.style.setProperty('--len', h.textContent.trim().length);
-    const sc = $('.scan', c); sc && sc.style.setProperty('--sd', `${-k * 1.1}s`);
-  });
-  let secMax = 0;
-  function sizeSectors() {
-    if (!desk()) { secWrap.style.height = ''; secTrack.style.transform = ''; return; }
-    secMax = Math.max(0, secTrack.scrollWidth - innerWidth);
-    secWrap.style.height = `${secMax + innerHeight}px`;
-  }
-  function sectorsFrame() {
-    let p;
-    if (desk()) {
-      const r = secWrap.getBoundingClientRect();
-      p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-      secTrack.style.transform = `translate3d(${-p * secMax}px,0,0)`;
-      const vc = innerWidth / 2;
-      const rects = secCards.map(c => c.getBoundingClientRect());
-      secCards.forEach((c, k) => {
-        const cr = rects[k]; const img = c._img || (c._img = $('img', c));
-        if (cr.right < -200 || cr.left > innerWidth + 200) return;
-        const off = (cr.left + cr.width / 2 - vc) / innerWidth;
-        img.style.transform = `translate(calc(-50% + ${off * -70}px), -50%)`;
-      });
-    } else {
-      p = secTrack.scrollLeft / Math.max(1, secTrack.scrollWidth - secTrack.clientWidth);
-    }
-    const n = secCards.length, idx = Math.round(p * (n - 1));
-    $('#secBar').style.transform = `scaleX(${p})`;
-    const s = String(idx + 1).padStart(2, '0');
-    if ($('#secNow').textContent !== s) $('#secNow').textContent = s;
+  /* ================= MANIFESTO (scroll-lit words) ================= */
+  const mf = $('#mfText');
+  (() => {
+    const walk = node => [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const s = document.createElement('span'); s.className = 'mw'; s.textContent = part; frag.appendChild(s);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) walk(ch);
+    });
+    walk(mf);
+    if (reduce) mf.classList.add('static');
+  })();
+  const mfWords = $$('.mw', mf); let mfLit = -1;
+  function manifestoFrame() {
+    if (reduce) return;
+    const r = mf.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const p = clamp((innerHeight * 0.88 - r.top) / (r.height + innerHeight * 0.32), 0, 1);
+    const n = Math.round(p * mfWords.length * 1.08);
+    if (n === mfLit) return; mfLit = n;
+    mfWords.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
-  /* ================= PROBLEMS SCOPE ================= */
-  const scope = $('#scope');
-  const arc = $('#scopeArc'); const C = 2 * Math.PI * 155;
-  arc.style.strokeDasharray = C; arc.style.strokeDashoffset = C;
-  (() => {
-    const tg = $('#ticks'); let h = '';
-    for (let i = 0; i < 72; i++) {
-      const a = i / 72 * Math.PI * 2, maj = i % 6 === 0, r1 = 186, r2 = maj ? 198 : 192;
-      h += `<line class="tick${maj ? ' major' : ''}" x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * r2}" y2="${200 + Math.sin(a) * r2}"/>`;
-    }
-    tg.innerHTML = h;
-    const labs = ['CONT', 'DATI', 'INNO', 'EFFI', 'SCAL'];
-    $('#blips').innerHTML = labs.map((l, i) => {
-      const a = (-90 + i * 72) * Math.PI / 180, x = 200 + Math.cos(a) * 132, y = 200 + Math.sin(a) * 132;
-      const lx = 200 + Math.cos(a) * 112, ly = 200 + Math.sin(a) * 112 + 3;
-      return `<g class="blip" data-i="${i}"><circle class="halo" cx="${x}" cy="${y}" r="6"/><circle cx="${x}" cy="${y}" r="4.5"/><text x="${lx}" y="${ly}" text-anchor="middle">${l}</text></g>`;
-    }).join('');
-  })();
-  const problems = $$('.problem'); let probIdx = -1;
-  const PLAB = ['CONTINUITÀ', 'DATI', 'INNOVAZIONE', 'EFFICIENZA', 'SCALABILITÀ'];
-  function setProblem(i) {
-    if (i === probIdx) return; probIdx = i;
-    problems.forEach((p, k) => p.classList.toggle('on', k === i));
-    arc.style.strokeDashoffset = C * (1 - (i + 1) / 5);
-    $('#scopeNum').textContent = String(i + 1).padStart(2, '0');
-    scramble($('#scopeLab'), PLAB[i], 500);
-    $('#scopeCap').textContent = `${String(i + 1).padStart(2, '0')} / 05`;
-    $$('.blip', scope).forEach((b, k) => b.classList.toggle('on', k === i));
+  /* ================= SETTORI · HONEYCOMB ================= */
+  const SKEYS = Object.keys(SECTORS);
+  const hive = $('#settori'), comb = $('#comb'), panels = $$('.sp', $('#hivePanels'));
+  const HR = 58, HD = Math.sqrt(3) * HR + 9, LIFT = 12;
+  const hexPts = (cx, cy, r) => Array.from({ length: 6 }, (_, k) => {
+    const a = (-90 + 60 * k) * Math.PI / 180; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const POS = [-120, -60, 0, 60, 120, 180].map(d => { const a = d * Math.PI / 180; return [Math.cos(a) * HD, Math.sin(a) * HD]; });
+  comb.innerHTML = `<defs><radialGradient id="combGlow"><stop offset="0" stop-color="#F2C230" stop-opacity=".38"/><stop offset="1" stop-color="#F2C230" stop-opacity="0"/></radialGradient></defs>
+    <circle class="glow" id="combGlowC" r="120" cx="0" cy="0"/>
+    <line class="link-line" id="combLine" x1="0" y1="0" x2="0" y2="0"/>
+    <g class="hx core" aria-hidden="true"><polygon class="side" points="${hexPts(0, LIFT, HR)}"/><g class="top"><polygon class="face" points="${hexPts(0, 0, HR)}"/>
+      <path d="M0 -26l15 8.5v17L0 8 -15 -.5v-17z" fill="none" stroke="#9AA39C" stroke-width="1.3"/><path d="M-6.5 -2l6.5-12 6.5 12" fill="none" stroke="#F2C230" stroke-width="1.8"/>
+      <text y="26" text-anchor="middle">Centrale</text></g></g>
+    ${SKEYS.map((k, i) => `<g class="hx" data-i="${i}" tabindex="0" role="button" aria-label="Settore ${SECTORS[k].name}" transform="translate(${POS[i][0].toFixed(1)} ${POS[i][1].toFixed(1)})">
+      <polygon class="side" points="${hexPts(0, LIFT, HR)}"/>
+      <g class="top"><polygon class="face" points="${hexPts(0, 0, HR)}"/><use class="ico" href="#s-${k}" x="-13" y="-25" width="26" height="26"/><text y="19" text-anchor="middle">${SECTORS[k].name}</text></g></g>`).join('')}`;
+  const hexes = $$('.hx[data-i]', comb);
+  panels.forEach(p => { const h = $('.sp-name', p); h.style.setProperty('--len', h.textContent.trim().length); });
+  let secIdx = -1;
+  function setSector(i) {
+    if (i === secIdx) return; secIdx = i;
+    hexes.forEach((h, k) => { h.classList.toggle('on', k === i); h.setAttribute('aria-pressed', String(k === i)); });
+    panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.setAttribute('aria-hidden', String(k !== i)); });
+    const [x, y] = POS[i];
+    $('#combLine').setAttribute('x2', (x * 0.72).toFixed(1)); $('#combLine').setAttribute('y2', (y * 0.72).toFixed(1));
+    $('#combGlowC').style.transform = `translate(${x}px, ${y}px)`;
+    $('#secNow').textContent = String(i + 1).padStart(2, '0');
+    $('#secBar').style.transform = `scaleX(${(i + 1) / 6})`;
   }
-  function problemsFrame() {
-    const mid = innerHeight * 0.55; let best = 0;
-    problems.forEach((p, k) => { if (p.getBoundingClientRect().top < mid) best = k; });
-    setProblem(best);
+  const hiveRange = () => Math.max(1, hive.offsetHeight - innerHeight);
+  function sizeHive() { hive.style.height = desk() ? `${innerHeight + innerHeight * 0.55 * 6}px` : ''; }
+  function goSector(i) {
+    if (desk()) {
+      const top = hive.getBoundingClientRect().top + scrollY;
+      const y = top + (i + 0.5) / 6 * hiveRange();
+      lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    } else setSector(i);
+  }
+  comb.addEventListener('click', e => { const h = e.target.closest('.hx[data-i]'); if (h) goSector(+h.dataset.i); });
+  comb.addEventListener('keydown', e => {
+    const h = e.target.closest('.hx[data-i]'); if (!h) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goSector(+h.dataset.i); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); hexes[(+h.dataset.i + 1) % 6].focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); hexes[(+h.dataset.i + 5) % 6].focus(); }
+  });
+  if (fine && !reduce) {
+    const hl = $('.hive-left');
+    hl.addEventListener('pointermove', e => {
+      const r = comb.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      comb.style.transform = `rotateX(${26 - y * 12}deg) rotateY(${x * 16}deg)`;
+    });
+    hl.addEventListener('pointerleave', () => { comb.style.transform = ''; });
+  }
+  (() => { // swipe between sectors on touch
+    let sx = 0, sy = 0;
+    const el = $('#hivePanels');
+    el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (!desk() && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) setSector((secIdx + (dx < 0 ? 1 : 5)) % 6);
+    }, { passive: true });
+  })();
+  function hiveFrame() {
+    if (!desk()) return;
+    const r = hive.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = clamp(-r.top / hiveRange(), 0, 0.9999);
+    setSector(Math.floor(p * 6));
+  }
+  document.addEventListener('click', e => { const a = e.target.closest('[data-go-sector]'); if (a) { e.preventDefault(); e.stopPropagation(); closeMenu(); goSector(+a.dataset.goSector); } }, true);
+  setSector(0);
+
+  /* ================= PROBLEMI · EXPANDING KEYS ================= */
+  const keys = $$('.key'); let keyIdx = 0, keyTouched = false, keyTimer = 0;
+  function setKey(i, user = true) {
+    if (user) keyTouched = true;
+    if (i === keyIdx && keys[i].classList.contains('on')) return;
+    keyIdx = i;
+    keys.forEach((k, n) => { const on = n === i; k.classList.toggle('on', on); $('.key-tab', k).setAttribute('aria-expanded', String(on)); });
+  }
+  keys.forEach((k, i) => {
+    $('.key-tab', k).addEventListener('click', () => setKey(i));
+    if (fine) {
+      let t = 0;
+      k.addEventListener('pointerenter', () => { clearTimeout(t); t = setTimeout(() => setKey(i), 220); });
+      k.addEventListener('pointerleave', () => clearTimeout(t));
+    }
+  });
+  if (!reduce) {
+    const io = new IntersectionObserver(([en]) => {
+      clearInterval(keyTimer);
+      if (en.isIntersecting && !keyTouched) keyTimer = setInterval(() => { if (keyTouched) return clearInterval(keyTimer); setKey((keyIdx + 1) % keys.length, false); }, 5200);
+    }, { threshold: 0.5 });
+    io.observe($('#keys'));
   }
 
   /* ================= CONFIGURATOR ================= */
@@ -535,7 +395,7 @@
       <h3 class="display cfg-title"><span id="cfgT1">${s.name}</span><span class="x">×</span><span id="cfgT2">${p.short}</span></h3>
       <p class="cfg-result">${p.res(s.obj)}</p>
       <div><div class="cfg-label mono"><span>Loadout consigliato</span><span class="dim">${s.loadout.length} componenti</span></div><div class="loadout">${items}</div></div>
-      <div><div class="cfg-label mono"><span>Missioni tipo</span></div><div class="chips cfg-missions">${s.missions.map(m => `<span class="chip">${m}</span>`).join('')}</div></div>
+      <div><div class="cfg-label mono"><span>Missioni tipo</span></div><div class="chips">${s.missions.map(m => `<span class="chip">${m}</span>`).join('')}</div></div>
       <div class="cfg-foot"><p>Configurazione di partenza: la validiamo con te in base al sito, ai vincoli normativi e alle integrazioni richieste.</p><a href="#contatti" class="btn btn-primary" id="cfgCta">Richiedi questa configurazione ${ARROW}</a></div>`;
     $('#cfgCode').textContent = code();
     if (animate) { scramble($('#cfgT1'), s.name.toUpperCase(), 520); scramble($('#cfgT2'), p.short.toUpperCase(), 620); scramble($('#cfgCode'), code(), 520); }
@@ -552,26 +412,23 @@
   });
   renderCfg(false);
 
-  /* ================= SYSTEMS STAGE ================= */
+  /* ================= SISTEMI · SHOWROOM ================= */
   const tabs = $('#sysTabs'), stImg = $('#stageImg'), stInfo = $('#stageInfo'), stView = $('#stageView');
   let stIdx = -1;
-  tabs.innerHTML = STAGE_ORDER.map((k, i) => `<button type="button" role="tab" class="sys-tab" id="tab-${k}" aria-controls="stageInfo" aria-selected="false" tabindex="-1" data-k="${i}"><span class="mono">0${i + 1}</span><b>${SYS[k].name}</b><small>${SYS[k].cat.split(' · ')[0]}</small></button>`).join('');
-  $('#stageDots').innerHTML = STAGE_ORDER.map(() => '<i></i>').join('');
-  function setStage(i, dir = 1) {
+  tabs.innerHTML = STAGE_ORDER.map((k, i) => `<button type="button" role="tab" class="sys-tab" id="tab-${k}" aria-controls="stageInfo" aria-selected="false" tabindex="-1" data-k="${i}"><img src="assets/img/${SYS[k].img}.webp" alt="" class="${SYS[k].soft ? 'soft' : ''}" loading="lazy"><span class="mono">0${i + 1} · ${SYS[k].cat.split(' · ')[0]}</span><b>${SYS[k].name}</b></button>`).join('');
+  function setStage(i) {
     i = (i + STAGE_ORDER.length) % STAGE_ORDER.length;
     if (i === stIdx) return;
     const first = stIdx === -1; stIdx = i;
     const k = STAGE_ORDER[i], m = SYS[k];
     $$('.sys-tab', tabs).forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-    $$('#stageDots i').forEach((d, n) => d.classList.toggle('on', n === i));
+    if (!first) { const t = $$('.sys-tab', tabs)[i]; tabs.scrollTo({ left: t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
     stInfo.setAttribute('aria-labelledby', `tab-${k}`);
+    $('#stCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(STAGE_ORDER.length).padStart(2, '0')}`;
     const swap = () => {
       stImg.src = `assets/img/${m.img}.webp`; stImg.alt = `${m.name} — ${m.cat}`;
       stImg.classList.toggle('soft', !!m.soft);
-      if (!first && !reduce) {
-        stImg.classList.remove('out'); stImg.classList.add('pre');
-        void stImg.offsetWidth; stImg.classList.remove('pre');
-      }
+      if (!first && !reduce) { stImg.classList.remove('out'); stImg.classList.add('pre'); void stImg.offsetWidth; stImg.classList.remove('pre'); }
     };
     if (first || reduce) swap(); else { stImg.classList.add('out'); setTimeout(swap, 320); }
     $('#stageBig').textContent = m.name;
@@ -585,25 +442,28 @@
       <div class="ctas"><a href="#contatti" class="btn btn-primary btn-sm" data-sheet="${k}">Richiedi scheda e quotazione ${ARROW}</a><a href="#configura" class="btn btn-ghost btn-sm">Configura</a></div>`;
     if (!first) $$('.spec b', stInfo).forEach((b, n) => setTimeout(() => scramble(b, b.dataset.v, 480), n * 50));
   }
-  tabs.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) setStage(+t.dataset.k, +t.dataset.k > stIdx ? 1 : -1); });
+  tabs.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) setStage(+t.dataset.k); });
   tabs.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
     setStage(stIdx + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1));
     $$('.sys-tab', tabs)[stIdx].focus();
   });
+  $('#stPrev').addEventListener('click', () => setStage(stIdx - 1));
+  $('#stNext').addEventListener('click', () => setStage(stIdx + 1));
   stInfo.addEventListener('click', e => {
     const a = e.target.closest('[data-sheet]'); if (!a) return;
     const m = SYS[a.dataset.sheet];
     prefill({ msg: `Richiesta di scheda tecnica e quotazione: ${m.name} (${m.cat}).` });
   });
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-stage]'); if (a) setStage(+a.dataset.stage); });
   (() => {
     let sx = 0, sy = 0, down = false;
-    stView.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sy = e.clientY; });
+    stView.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; down = true; sx = e.clientX; sy = e.clientY; });
     addEventListener('pointerup', e => {
       if (!down) return; down = false;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) setStage(stIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) setStage(stIdx + (dx < 0 ? 1 : -1));
     });
   })();
   setStage(0);
@@ -631,6 +491,17 @@
   });
   form.addEventListener('input', e => { const f = e.target.closest('.field,.consent'); f && f.classList.remove('err'); });
 
+  /* ================= SPOTLIGHT (hex grid under the pointer) ================= */
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest && e.target.closest('.spot'); if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+  if (!fine) { // on touch, light the card that is in the middle of the screen
+    const io = new IntersectionObserver(ents => ents.forEach(en => en.target.classList.toggle('lit', en.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    $$('.pillar.spot,.b.spot').forEach(el => io.observe(el));
+  }
+
   /* ================= REVEAL / IN-VIEW ================= */
   function initReveal() {
     const io = new IntersectionObserver(ents => ents.forEach(en => {
@@ -644,9 +515,9 @@
 
   /* ================= GLOBAL SCROLL STATE ================= */
   const prog = $('#progress'), hud = $('#sideHud'), mCta = $('#mobileCta');
-  const SECS = [['top', 'Intro'], ['settori', 'Settori'], ['problemi', 'Problemi'], ['configura', 'Configuratore'], ['sistemi', 'Sistemi'], ['credenziali', 'Credenziali'], ['metodo', 'Metodo'], ['contatti', 'Contatti']].map(([id, n], i) => ({ el: $('#' + id), n, i }));
+  const SECS = [['top', 'Intro'], ['manifesto', 'Manifesto'], ['settori', 'Settori'], ['problemi', 'Problemi'], ['configura', 'Configuratore'], ['sistemi', 'Sistemi'], ['credenziali', 'Credenziali'], ['contatti', 'Contatti']].map(([id, n], i) => ({ el: $('#' + id), n, i }));
   const navLinks = $$('.nav-links a');
-  const steps = $$('.step'), stepsEl = $('#steps');
+  const steps = $$('.step'), stepsEl = $('#steps'), contactEl = $('#contatti');
   let lastY = scrollY, curSec = -1;
   function scrollFrame(y) {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -655,7 +526,7 @@
     if (!root.classList.contains('menu-open')) nav.classList.toggle('hidden', y > lastY + 2 && y > 400);
     if (y < lastY - 2) nav.classList.remove('hidden');
 
-    let s = 0; SECS.forEach(o => { if (o.el && o.el.getBoundingClientRect().top < innerHeight * 0.4) s = o.i; });
+    let s = 0; SECS.forEach(o => { if (o.el.getBoundingClientRect().top < innerHeight * 0.4) s = o.i; });
     if (s !== curSec) {
       curSec = s;
       $('#hudIdx').textContent = String(s).padStart(2, '0');
@@ -663,17 +534,18 @@
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + SECS[s].el.id));
     }
     hud.classList.toggle('on', y > innerHeight * 0.8);
-    const contactTop = SECS[7].el.getBoundingClientRect().top;
-    mCta.classList.toggle('away', y < innerHeight * 0.5 || contactTop < innerHeight * 0.9);
+    mCta.classList.toggle('away', y < innerHeight * 0.5 || contactEl.getBoundingClientRect().top < innerHeight * 0.9);
 
     const r = stepsEl.getBoundingClientRect();
-    const sp = clamp((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.3), 0, 1);
-    $('#stepsLine').style.transform = `scaleX(${sp})`;
-    steps.forEach((st, i) => st.classList.toggle('on', sp > i / 4 + 0.02));
+    if (r.top < innerHeight && r.bottom > 0) {
+      const sp = clamp((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.3), 0, 1);
+      $('#stepsLine').style.transform = `scaleX(${sp})`;
+      steps.forEach((st, i) => st.classList.toggle('on', sp > i / 4 + 0.02));
+    }
 
     heroFrame(y);
-    sectorsFrame();
-    problemsFrame();
+    manifestoFrame();
+    hiveFrame();
     lastY = y;
   }
 
@@ -693,7 +565,6 @@
     prevY = y;
     marquee(dt, vel);
     drawCursor();
-    if (!reduce) hero.draw(now); else if (!hero._once) { hero.draw(now); hero._once = true; }
     requestAnimationFrame(loop);
   }
 
@@ -701,12 +572,10 @@
   function start() {
     heroEl.classList.add('ready');
     initReveal();
-    sizeSectors();
+    sizeHive();
     scrollFrame(scrollY);
   }
-  addEventListener('resize', () => { sizeSectors(); scrollFrame(scrollY); });
-  addEventListener('load', sizeSectors);
-  secTrack.addEventListener('scroll', () => sectorsFrame(), { passive: true });
+  addEventListener('resize', () => { sizeHive(); scrollFrame(scrollY); });
 
   const boot = $('#boot');
   const seen = sessionStorage.getItem('rafla-boot');

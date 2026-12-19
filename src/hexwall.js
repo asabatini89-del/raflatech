@@ -9,7 +9,7 @@ import {
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-function init({ canvas, host, reduce = false }) {
+function init({ canvas, host, reduce = false, center = null, glowBoost = 1, tiltOnScroll = true }) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -85,7 +85,7 @@ function init({ canvas, host, reduce = false }) {
   const onMove = e => { const p = toWall(e.clientX, e.clientY); if (p) { ptr.tx = p.x; ptr.ty = p.y; ptr.user = true; } };
   const onLeave = () => { ptr.user = false; };
   const onDown = e => {
-    if (e.target.closest && e.target.closest('a,button')) return;
+    if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,form')) return;
     const p = toWall(e.clientX, e.clientY); if (!p) return;
     ptr.tx = p.x; ptr.ty = p.y; ptr.user = true;
     waves.push({ x: p.x, y: p.y, t: performance.now() / 1000 });
@@ -111,7 +111,8 @@ function init({ canvas, host, reduce = false }) {
   function frame(now) {
     const t = now / 1000, dt = Math.min(0.05, (now - last) / 1000) || 0.016; last = now;
     if (!ptr.user) {
-      if (portrait) { ptr.tx = 2 * Math.sin(t * 0.31); ptr.ty = 5.2 + 1.4 * Math.sin(t * 0.47 + 1); }
+      if (center) { ptr.tx = center[0] + 2.6 * Math.sin(t * 0.31); ptr.ty = center[1] + 1.8 * Math.sin(t * 0.47 + 1); }
+      else if (portrait) { ptr.tx = 2 * Math.sin(t * 0.31); ptr.ty = 5.2 + 1.4 * Math.sin(t * 0.47 + 1); }
       else { ptr.tx = 3.2 + 3.4 * Math.sin(t * 0.31); ptr.ty = 0.4 + 2.2 * Math.sin(t * 0.47 + 1); }
       // impulso automatico quando nessuno interagisce
       if (t - lastWave > 4.5) { lastWave = t; waves.push({ x: ptr.x, y: ptr.y, t }); }
@@ -120,11 +121,11 @@ function init({ canvas, host, reduce = false }) {
     ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
     ptr.str += ((ptr.user ? 1 : 0.6) - ptr.str) * k * 0.3;
     glow.position.set(ptr.x, ptr.y, 2.4);
-    glow.intensity = 26 + 18 * ptr.str;
+    glow.intensity = (26 + 18 * ptr.str) * glowBoost;
 
     // scroll: la parete si inclina e arretra
     const hr = host.getBoundingClientRect();
-    const sp = clamp(-hr.top / Math.max(1, hr.height), 0, 1);
+    const sp = tiltOnScroll ? clamp(-hr.top / Math.max(1, hr.height), 0, 1) : 0;
     wall.rotation.x = -0.16 - sp * 0.55;
     wall.position.y = sp * 1.6;
     wall.position.z = -sp * 3;
