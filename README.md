@@ -5,7 +5,7 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 ## Struttura della pagina
 1. Hero: video a tutto schermo in loop (ripresa termica provvisoria, generata al computer) con interfaccia da ripresa ISR e pulsante pausa
 2. Manifesto: frase che si accende parola per parola con lo scroll, più i tre pilastri aria · terra · centrale
-3. Settori: alveare 3D di 6 esagoni; lo scroll (o il tocco) cambia settore
+3. Settori: radar a 6 spicchi, uno per settore, con fascio rotante che illumina i contatti; lo scroll (o il tocco su un contatto o uno spicchio) cambia settore
 4. Problemi: 5 colonne che si espandono, "Oggi" → "Con Rafla"
 5. Configuratore di missione: settore × criticità → loadout consigliato → precompila il form
 6. Sistemi: showroom con piattaforma esagonale, miniature, trascinamento e frecce

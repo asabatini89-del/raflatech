@@ -181,7 +181,7 @@
     root.classList.add('has-cursor');
     addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = true; }, { passive: true });
     document.addEventListener('pointerover', e => {
-      const t = e.target.closest('a,button,[role=tab],select,input,textarea,.show-stage,.hx:not(.core)');
+      const t = e.target.closest('a,button,[role=tab],select,input,textarea,.show-stage,.rd-blip');
       cursor.classList.toggle('hover', !!t && !t.matches('input,textarea,select'));
       cursor._lab = t ? (t.dataset.cursor || (t.matches('.show-stage') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
         (e.target.closest('.contact') && !e.target.closest('.form') ? 'CLIC · IMPULSO' : null);
@@ -300,34 +300,75 @@
     mfWords.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
-  /* ================= SETTORI · HONEYCOMB ================= */
+  /* ================= SETTORI · RADAR ================= */
   const SKEYS = Object.keys(SECTORS);
-  const hive = $('#settori'), comb = $('#comb'), panels = $$('.sp', $('#hivePanels'));
-  const HR = 58, HD = Math.sqrt(3) * HR + 9, LIFT = 12;
-  const hexPts = (cx, cy, r) => Array.from({ length: 6 }, (_, k) => {
-    const a = (-90 + 60 * k) * Math.PI / 180; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  const POS = [-120, -60, 0, 60, 120, 180].map(d => { const a = d * Math.PI / 180; return [Math.cos(a) * HD, Math.sin(a) * HD]; });
-  comb.innerHTML = `<defs><radialGradient id="combGlow"><stop offset="0" stop-color="#F2C230" stop-opacity=".38"/><stop offset="1" stop-color="#F2C230" stop-opacity="0"/></radialGradient></defs>
-    <circle class="glow" id="combGlowC" r="120" cx="0" cy="0"/>
-    <line class="link-line" id="combLine" x1="0" y1="0" x2="0" y2="0"/>
-    <g class="hx core" aria-hidden="true"><polygon class="side" points="${hexPts(0, LIFT, HR)}"/><g class="top"><polygon class="face" points="${hexPts(0, 0, HR)}"/>
-      <path d="M0 -26l15 8.5v17L0 8 -15 -.5v-17z" fill="none" stroke="#9AA39C" stroke-width="1.3"/><path d="M-6.5 -2l6.5-12 6.5 12" fill="none" stroke="#F2C230" stroke-width="1.8"/>
-      <text y="26" text-anchor="middle">Centrale</text></g></g>
-    ${SKEYS.map((k, i) => `<g class="hx" data-i="${i}" tabindex="0" role="button" aria-label="Settore ${SECTORS[k].name}" transform="translate(${POS[i][0].toFixed(1)} ${POS[i][1].toFixed(1)})">
-      <polygon class="side" points="${hexPts(0, LIFT, HR)}"/>
-      <g class="top"><polygon class="face" points="${hexPts(0, 0, HR)}"/><use class="ico" href="#s-${k}" x="-13" y="-25" width="26" height="26"/><text y="19" text-anchor="middle">${SECTORS[k].name}</text></g></g>`).join('')}`;
-  const hexes = $$('.hx[data-i]', comb);
+  const hive = $('#settori'), radar = $('#radar'), panels = $$('.sp', $('#hivePanels'));
+  const sweepEl = $('#rdSweep');
+  const R_OUT = 200, R_IN = 40, NS = 'http://www.w3.org/2000/svg';
+  const RAD = Math.PI / 180;
+  const P = (b, r) => [r * Math.sin(b * RAD), -r * Math.cos(b * RAD)];
+  const f1 = n => n.toFixed(1);
+  const BRG = SKEYS.map((k, i) => i * 60);
+  const DIST = [152, 124, 160, 118, 146, 132];
+  const arc = (b0, b1, r0, r1) => {
+    const [a, b] = P(b0, r1), [c, d] = P(b1, r1), [e, f] = P(b1, r0), [g, h] = P(b0, r0);
+    return `M${f1(a)} ${f1(b)}A${r1} ${r1} 0 0 1 ${f1(c)} ${f1(d)}L${f1(e)} ${f1(f)}A${r0} ${r0} 0 0 0 ${f1(g)} ${f1(h)}Z`;
+  };
+  let ticks = '', labels = '';
+  for (let b = 0; b < 360; b += 5) {
+    const maj = b % 30 === 0, [x0, y0] = P(b, R_OUT + 2), [x1, y1] = P(b, R_OUT + (maj ? 12 : 6));
+    ticks += `M${f1(x0)} ${f1(y0)}L${f1(x1)} ${f1(y1)}`;
+    if (maj) { const [lx, ly] = P(b, R_OUT + 24); labels += `<text class="rd-brg" x="${f1(lx)}" y="${f1(ly + 3)}" text-anchor="middle">${String(b).padStart(3, '0')}</text>`; }
+  }
+  let spokes = '';
+  BRG.forEach(b => { const [x0, y0] = P(b + 30, R_IN), [x1, y1] = P(b + 30, R_OUT); spokes += `M${f1(x0)} ${f1(y0)}L${f1(x1)} ${f1(y1)}`; });
+  // seeded clutter: unknown returns that flash when the beam passes
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const CLUT = Array.from({ length: 22 }, () => ({ b: rnd() * 360, r: R_IN + 14 + rnd() * (R_OUT - R_IN - 20) }));
+  radar.innerHTML = `<defs>
+      <radialGradient id="rdBg"><stop offset="0" stop-color="#F2C230" stop-opacity=".07"/><stop offset=".7" stop-color="#F2C230" stop-opacity=".015"/><stop offset="1" stop-color="#F2C230" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle r="${R_OUT}" fill="url(#rdBg)"/>
+    <g class="rd-wedges">${BRG.map((b, i) => `<path class="rd-wedge" data-i="${i}" d="${arc(b - 30, b + 30, R_IN, R_OUT)}"/>`).join('')}</g>
+    <g class="rd-grid">
+      ${[80, 120, 160].map(r => `<circle r="${r}"/>`).join('')}
+      <circle class="rd-outer" r="${R_OUT}"/><circle r="${R_IN}"/>
+      <path d="M${-R_OUT} 0H${-R_IN}M${R_IN} 0H${R_OUT}M0 ${-R_OUT}V${-R_IN}M0 ${R_IN}V${R_OUT}" class="rd-cross"/>
+      <path d="${spokes}" class="rd-spokes"/>
+    </g>
+    <g class="rd-rng">${[80, 120, 160].map((r, k) => { const [x, y] = P(30, r); return `<text x="${f1(x + 4)}" y="${f1(y - 2)}">${(k + 1) * 2} KM</text>`; }).join('')}</g>
+    <path class="rd-ticks" d="${ticks}"/>
+    <circle class="rd-ring2" r="${R_OUT + 34}"/>
+    ${labels}
+    <g class="rd-clutter">${CLUT.map(c => { const [x, y] = P(c.b, c.r); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.6"/>`; }).join('')}</g>
+    <line class="rd-aim" id="rdAim" x1="0" y1="0" x2="0" y2="0"/>
+    <g class="rd-hover" id="rdHoverG"><g id="rdHover"><line x1="0" y1="${-R_IN}" x2="0" y2="${-R_OUT}"/></g><text id="rdHoverT" text-anchor="middle">000°</text></g>
+    ${SKEYS.map((k, i) => { const [x, y] = P(BRG[i], DIST[i]); return `<g class="rd-blip" data-i="${i}" tabindex="0" role="button" aria-label="Settore ${SECTORS[k].name}" transform="translate(${f1(x)} ${f1(y)})">
+      <circle class="rd-halo" r="16"/>
+      <path class="rd-lock" d="M-25 -15v-10h10M15 -25h10v10M25 15v10h-10M-15 25h-10v-10"/>
+      <circle class="rd-body" r="16"/>
+      <use class="rd-ico" href="#s-${k}" x="-9" y="-9" width="18" height="18"/>
+      <text class="rd-lab" y="${y > 60 ? -30 : 36}" text-anchor="middle">${SECTORS[k].name}</text>
+    </g>`; }).join('')}
+    <g class="rd-core" aria-hidden="true">
+      <text class="rd-num" id="rdNum" y="6" text-anchor="middle">01</text>
+      <text class="rd-code" id="rdCode" y="20" text-anchor="middle">DIF · 000°</text>
+    </g>`;
+  const blips = $$('.rd-blip', radar), wedges = $$('.rd-wedge', radar), clutter = $$('.rd-clutter circle', radar);
   panels.forEach(p => { const h = $('.sp-name', p); h.style.setProperty('--len', h.textContent.trim().length); });
   let secIdx = -1;
   function setSector(i) {
     if (i === secIdx) return; secIdx = i;
-    hexes.forEach((h, k) => { h.classList.toggle('on', k === i); h.setAttribute('aria-pressed', String(k === i)); });
+    blips.forEach((h, k) => { h.classList.toggle('on', k === i); h.setAttribute('aria-pressed', String(k === i)); });
+    wedges.forEach((w, k) => w.classList.toggle('on', k === i));
     panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.setAttribute('aria-hidden', String(k !== i)); });
-    const [x, y] = POS[i];
-    $('#combLine').setAttribute('x2', (x * 0.72).toFixed(1)); $('#combLine').setAttribute('y2', (y * 0.72).toFixed(1));
-    $('#combGlowC').style.transform = `translate(${x}px, ${y}px)`;
+    const [x, y] = P(BRG[i], DIST[i] - 24), [x0, y0] = P(BRG[i], R_IN);
+    const aim = $('#rdAim'); aim.setAttribute('x1', f1(x0)); aim.setAttribute('y1', f1(y0)); aim.setAttribute('x2', f1(x)); aim.setAttribute('y2', f1(y));
+    $('#rdNum').textContent = String(i + 1).padStart(2, '0');
+    scramble($('#rdCode'), `${SECTORS[SKEYS[i]].code} · ${String(BRG[i]).padStart(3, '0')}°`, 420);
     $('#secNow').textContent = String(i + 1).padStart(2, '0');
     $('#secBar').style.transform = `scaleX(${(i + 1) / 6})`;
+    if (reduce) sweepEl.style.transform = `rotate(${BRG[i] + 30}deg)`;
   }
   const hiveRange = () => Math.max(1, hive.offsetHeight - innerHeight);
   function sizeHive() { hive.style.height = desk() ? `${innerHeight + innerHeight * 0.55 * 6}px` : ''; }
@@ -338,21 +379,32 @@
       lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     } else setSector(i);
   }
-  comb.addEventListener('click', e => { const h = e.target.closest('.hx[data-i]'); if (h) goSector(+h.dataset.i); });
-  comb.addEventListener('keydown', e => {
-    const h = e.target.closest('.hx[data-i]'); if (!h) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goSector(+h.dataset.i); }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); hexes[(+h.dataset.i + 1) % 6].focus(); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); hexes[(+h.dataset.i + 5) % 6].focus(); }
+  // pointer → bearing on the dial
+  const polar = e => {
+    const r = radar.getBoundingClientRect(), s = r.width / 480;
+    const dx = (e.clientX - r.left - r.width / 2) / s, dy = (e.clientY - r.top - r.height / 2) / s;
+    return { d: Math.hypot(dx, dy), b: ((Math.atan2(dx, -dy) / RAD) + 360) % 360 };
+  };
+  const sectorOf = b => Math.round(b / 60) % 6;
+  radar.addEventListener('click', e => {
+    const h = e.target.closest('.rd-blip'); if (h) return goSector(+h.dataset.i);
+    const p = polar(e); if (p.d > R_IN && p.d < R_OUT + 40) goSector(sectorOf(p.b));
   });
-  if (fine && !reduce) {
-    const hl = $('.hive-left');
-    hl.addEventListener('pointermove', e => {
-      const r = comb.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      comb.style.transform = `rotateX(${26 - y * 12}deg) rotateY(${x * 16}deg)`;
+  radar.addEventListener('keydown', e => {
+    const h = e.target.closest('.rd-blip'); if (!h) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goSector(+h.dataset.i); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); blips[(+h.dataset.i + 1) % 6].focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); blips[(+h.dataset.i + 5) % 6].focus(); }
+  });
+  if (fine) {
+    const hov = $('#rdHover'), hovT = $('#rdHoverT');
+    radar.addEventListener('pointermove', e => {
+      const p = polar(e), inside = p.d > R_IN && p.d < R_OUT + 40;
+      radar.classList.toggle('aiming', inside);
+      wedges.forEach((w, k) => w.classList.toggle('hov', inside && k === sectorOf(p.b)));
+      if (inside) { hov.setAttribute('transform', `rotate(${p.b.toFixed(1)})`); hovT.textContent = `${String(Math.round(p.b) % 360).padStart(3, '0')}°`; const [tx, ty] = P(p.b, R_IN + 14); hovT.setAttribute('x', f1(tx)); hovT.setAttribute('y', f1(ty + 3)); }
     });
-    hl.addEventListener('pointerleave', () => { comb.style.transform = ''; });
+    radar.addEventListener('pointerleave', () => { radar.classList.remove('aiming'); wedges.forEach(w => w.classList.remove('hov')); });
   }
   (() => { // swipe between sectors on touch
     let sx = 0, sy = 0;
@@ -363,6 +415,22 @@
       if (!desk() && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) setSector((secIdx + (dx < 0 ? 1 : 5)) % 6);
     }, { passive: true });
   })();
+  // rotating beam: pings contacts and clutter as it passes
+  let sweepA = 0, radarOn = false;
+  new IntersectionObserver(es => es.forEach(en => { radarOn = en.isIntersecting; }), { rootMargin: '80px' }).observe(radar);
+  const PING = { duration: 1400, easing: 'cubic-bezier(.2,.75,0,1)' };
+  function radarFrame(dt) {
+    if (reduce || !radarOn) return;
+    const prev = sweepA; sweepA = (sweepA + dt * 360 / 4.2) % 360;
+    const passed = b => prev <= sweepA ? b > prev && b <= sweepA : b > prev || b <= sweepA;
+    sweepEl.style.transform = `rotate(${sweepA.toFixed(2)}deg)`;
+    blips.forEach((h, i) => {
+      if (!passed(BRG[i])) return;
+      h.firstElementChild.animate([{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(2.6)', opacity: 0 }], PING);
+      h.animate([{ filter: 'brightness(2.2)' }, { filter: 'brightness(1)' }], { duration: 900 });
+    });
+    clutter.forEach((c, k) => { if (passed(CLUT[k].b)) c.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 2600, easing: 'ease-out' }); });
+  }
   function hiveFrame() {
     if (!desk()) return;
     const r = hive.getBoundingClientRect();
@@ -585,6 +653,7 @@
     if (y !== prevY) scrollFrame(y); else if (fine && ptr.moved) heroFrame(y);
     prevY = y;
     marquee(dt, vel);
+    radarFrame(dt);
     drawCursor();
     requestAnimationFrame(loop);
   }

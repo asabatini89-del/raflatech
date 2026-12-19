@@ -230,31 +230,53 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
 .pillar b{font-stretch:118%;font-weight:700;text-transform:uppercase;font-size:clamp(18px,1.6vw,22px);letter-spacing:.005em;line-height:1.1}
 .pillar>span:last-child{color:var(--muted);font-size:14.5px;line-height:1.45}
 
-/* ---------- SETTORI (honeycomb) ---------- */
+/* ---------- SETTORI (radar) ---------- */
 .hive{position:relative;background:var(--bg);border-top:1px solid var(--line)}
 .hive-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
 .hive-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,90px);align-items:center;width:100%;padding-top:var(--nav)}
 .hive-left .sec-head{margin-bottom:22px}
 .hive-left .h2{font-size:clamp(30px,3.6vw,56px)}
-.comb-wrap{perspective:1100px;margin:clamp(12px,2.5vh,32px) 0 clamp(10px,2vh,24px)}
-.comb{display:block;width:100%;max-width:min(520px,50vh);overflow:visible;transform:rotateX(26deg) rotateZ(0deg);transform-style:preserve-3d;transition:transform 1s var(--ease)}
-.hx{cursor:pointer;outline:none}
-.hx .side{fill:#06080a;stroke:var(--line2);stroke-width:1}
-.hx .top{transition:transform .7s var(--ease)}
-.hx .face{fill:#101519;stroke:var(--line3);stroke-width:1;transition:fill .5s,stroke .5s}
-.hx .ico{color:var(--muted);transition:color .4s}
-.hx text{font-family:var(--mono);font-size:8px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase;transition:fill .4s}
-.hx:hover .face{fill:#151c21;stroke:var(--muted)}
-.hx:focus-visible .face{stroke:var(--accent);stroke-width:2}
-.hx.on .top{transform:translateY(-14px)}
-.hx.on .face{fill:var(--accent);stroke:#ffe27a}
-.hx.on .ico{color:var(--ink)}
-.hx.on text{fill:var(--ink)}
-.hx.core .face{fill:#0b0f11;stroke:var(--line2)}
-.hx.core{cursor:default}
-.comb .link-line{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 4;opacity:.8;animation:dash 1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-14}}
-.comb .glow{fill:url(#combGlow);transition:transform .8s var(--ease)}
+.radar-wrap{position:relative;width:min(100%,520px,54vh);aspect-ratio:1;margin:clamp(4px,1.5vh,20px) 0 clamp(6px,1.5vh,18px)}
+.radar{position:relative;display:block;width:100%;height:100%;overflow:visible;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.rd-sweep{position:absolute;inset:8.333%;border-radius:50%;pointer-events:none;transform:rotate(30deg);
+  background:conic-gradient(from 0deg,rgba(242,194,48,0) 0deg 270deg,rgba(242,194,48,.05) 318deg,rgba(242,194,48,.2) 356deg,rgba(242,194,48,.42) 360deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 19.5%,#000 21%);mask:radial-gradient(circle closest-side,transparent 19.5%,#000 21%)}
+.rd-sweep::after{content:"";position:absolute;left:calc(50% - .75px);top:0;width:1.5px;height:40%;background:linear-gradient(#F2C230,rgba(242,194,48,.15));box-shadow:0 0 12px rgba(242,194,48,.7)}
+.rd-grid{fill:none;stroke:var(--line2);stroke-width:1}
+.rd-grid .rd-outer{stroke:var(--line3)}
+.rd-grid .rd-cross{stroke:var(--line);stroke-dasharray:2 5}
+.rd-grid .rd-spokes{stroke:var(--line2);stroke-dasharray:1 4}
+.rd-ticks{stroke:var(--line3);stroke-width:1;fill:none}
+.rd-ring2{fill:none;stroke:var(--line);stroke-dasharray:2 6;transform-origin:0 0;animation:rdSpin 90s linear infinite}
+@keyframes rdSpin{to{transform:rotate(-360deg)}}
+.rd-brg,.rd-rng text,.rd-hover text{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;fill:var(--dim)}
+.rd-rng text{font-size:7px;fill:rgba(154,163,156,.55)}
+.rd-wedge{fill:transparent;stroke:none;transition:fill .5s}
+.rd-wedge.hov{fill:rgba(232,235,229,.035)}
+.rd-wedge.on{fill:rgba(242,194,48,.075)}
+.rd-clutter circle{fill:#F2C230;opacity:0}
+.rd-aim{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 4;animation:dash 1s linear infinite;transition:all .7s var(--ease)}
+.rd-hover{opacity:0;transition:opacity .25s;pointer-events:none}
+.rd-hover line{stroke:rgba(232,235,229,.35);stroke-width:1}
+.rd-hover text{fill:var(--accent);font-size:7.5px}
+.radar.aiming .rd-hover{opacity:1}
+.rd-blip{cursor:pointer;outline:none}
+.rd-halo{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.rd-body{fill:#0c1013;stroke:var(--line3);stroke-width:1.2;transition:fill .4s,stroke .4s}
+.rd-ico{color:var(--muted);transition:color .4s}
+.rd-lab{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);transition:fill .4s}
+.rd-lock{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0;transform:scale(1.5) rotate(45deg);transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .6s var(--ease)}
+.rd-blip:hover .rd-body{stroke:var(--text)}
+.rd-blip:hover .rd-lab{fill:var(--text)}
+.rd-blip:focus-visible .rd-body{stroke:var(--accent);stroke-width:2}
+.rd-blip.on .rd-body{fill:var(--accent);stroke:#ffe27a}
+.rd-blip.on .rd-ico{color:var(--ink)}
+.rd-blip.on .rd-lab{fill:var(--accent)}
+.rd-blip.on .rd-lock{opacity:1;transform:none;animation:rdLock 2.4s ease-in-out infinite}
+@keyframes rdLock{50%{transform:scale(1.12)}}
+.rd-core{pointer-events:none}
+.rd-num{font-family:var(--font);font-stretch:125%;font-weight:800;font-size:26px;fill:var(--text)}
+.rd-code{font-family:var(--mono);font-size:6.5px;letter-spacing:.14em;fill:var(--accent)}
 .hive-meter{display:flex;align-items:center;gap:14px;max-width:470px}
 .hive-meter .bar{flex:1;height:1px;background:var(--line2);position:relative}
 .hive-meter .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0;transform:scaleX(0);transition:transform .6s var(--ease)}
@@ -544,7 +566,7 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
   .hive{height:auto!important}
   .hive-sticky{position:relative;height:auto;display:block;padding:clamp(72px,10vw,120px) 0 64px}
   .hive-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:0}
-  .comb{max-width:330px;margin:0 auto;transform:rotateX(18deg)}
+  .radar-wrap{width:min(100%,360px);margin:8px auto 10px}
   .hive-meter{max-width:none}
   .hive-tip{display:inline;margin-left:auto}
   .hive-meter .bar{max-width:90px}
@@ -595,7 +617,7 @@ abbr[title]{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help
   .kpis b{font-size:20px}
 }
 @media (max-height:760px) and (min-width:901px){
-  .comb{max-width:min(380px,40vh)}
+  .radar-wrap{width:min(100%,420px,48vh)}
   .hive-left .h2{font-size:clamp(28px,3vw,44px)}
   .sp ul li:nth-child(n+3){display:none}
 }
