@@ -184,7 +184,7 @@
       const t = e.target.closest('a,button,[role=tab],select,input,textarea,.show-stage,.hx:not(.core)');
       cursor.classList.toggle('hover', !!t && !t.matches('input,textarea,select'));
       cursor._lab = t ? (t.dataset.cursor || (t.matches('.show-stage') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
-        (e.target.closest('.hero') || (e.target.closest('.contact') && !e.target.closest('.form')) ? 'CLIC · IMPULSO' : null);
+        (e.target.closest('.contact') && !e.target.closest('.form') ? 'CLIC · IMPULSO' : null);
     });
     $$('.magnetic').forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -214,11 +214,31 @@
 
   /* ================= HEX WALLS (WebGL, assets/js/hexwall.js) ================= */
   const HW = window.RaflaHexWall;
-  const heroWall = HW ? HW.init({ canvas: $('#heroCanvas'), host: $('.hero'), reduce }) : null;
-  const ctaWall = HW && heroWall ? HW.init({ canvas: $('#ctaCanvas'), host: $('.contact'), reduce, center: [4.2, 0.6], glowBoost: 0.85, tiltOnScroll: false }) : null;
-  if (!heroWall) root.classList.add('no-webgl');
+  const ctaWall = HW ? HW.init({ canvas: $('#ctaCanvas'), host: $('.contact'), reduce, center: [4.2, 0.6], glowBoost: 0.85, tiltOnScroll: false }) : null;
+  if (!ctaWall) root.classList.add('no-webgl');
+
+  /* ================= HERO VIDEO ================= */
+  const vid = $('#heroVideo'), vBtn = $('#vidToggle');
+  let vidUser = null; // scelta esplicita dell'utente: 'play' | 'pause'
   (() => {
-    const sec = $('.hero'), cvs = $('#heroCanvas');
+    const portrait = innerHeight > innerWidth * 1.1;
+    let src = portrait ? vid.dataset.srcSm : vid.dataset.srcLg;
+    if (portrait) { vid.poster = vid.dataset.posterSm; $('#heroMedia').style.backgroundImage = `url(${vid.dataset.posterSm})`; }
+    if (!vid.canPlayType('video/mp4; codecs="avc1.640028"')) src = src.replace(/\.mp4$/, '.webm');
+    vid.src = src;
+    vid.preload = reduce ? 'metadata' : 'auto';
+    vid.addEventListener('playing', () => vid.classList.add('on'));
+    const setBtn = paused => { vBtn.classList.toggle('paused', paused); $('.vt-l', vBtn).textContent = paused ? 'Riproduci' : 'Pausa'; vBtn.setAttribute('aria-label', paused ? 'Riproduci il video' : 'Metti in pausa il video'); };
+    vid.addEventListener('play', () => setBtn(false)); vid.addEventListener('pause', () => setBtn(true));
+    const tryPlay = () => { const p = vid.play(); p && p.catch(() => setBtn(true)); };
+    vBtn.addEventListener('click', () => { if (vid.paused) { vidUser = 'play'; vid.classList.add('on'); tryPlay(); } else { vidUser = 'pause'; vid.pause(); } });
+    if (reduce) { setBtn(true); return; }
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { if (vidUser !== 'pause') tryPlay(); } else vid.pause();
+    }, { threshold: 0.05 }).observe($('.hero'));
+  })();
+  (() => {
+    const sec = $('.hero'), cvs = $('#heroMedia');
     const setC = e => { const r = cvs.getBoundingClientRect(); $('#coords').textContent =
       `${(43.1302 + (0.5 - (e.clientY - r.top) / r.height) * 0.05).toFixed(4)}°N ${(13.5362 + ((e.clientX - r.left) / r.width - 0.5) * 0.08).toFixed(4)}°E`; };
     sec.addEventListener('pointermove', setC, { passive: true });
@@ -226,16 +246,17 @@
   })();
 
   /* ================= HERO SCROLL / PARALLAX ================= */
-  const heroEl = $('.hero'), droneWrap = $('#droneWrap'), heroCopy = $('#heroCopy'), canvasEl = $('#heroCanvas');
+  const heroEl = $('.hero'), heroCopy = $('#heroCopy'), mediaEl = $('#heroMedia'), feedEl = $('.feed'), reticle = $('.reticle');
   function heroFrame(sy) {
     const h = heroEl.offsetHeight;
     if (sy > h * 1.2) return;
     const p = clamp(sy / h, 0, 1);
     const mx = fine ? (ptr.x / innerWidth - 0.5) : 0, my = fine ? (ptr.y / innerHeight - 0.5) : 0;
-    droneWrap.style.transform = `translate3d(${-mx * 26}px, ${-my * 18 - p * 160}px, 0) rotate(${mx * -2}deg) scale(${1 + p * 0.12})`;
+    mediaEl.style.transform = `translate3d(${-mx * 14}px, ${p * h * 0.3 - my * 10}px, 0) scale(${1 + p * 0.08})`;
+    reticle.style.transform = `translate(calc(-50% + ${mx * 60}px), calc(-50% + ${my * 40}px))`;
+    feedEl.style.opacity = 1 - p * 1.6;
     heroCopy.style.transform = `translate3d(0, ${p * 90}px, 0)`;
     heroCopy.style.opacity = 1 - p * 1.25;
-    canvasEl.style.transform = `translate3d(0, ${p * h * 0.35}px, 0)`;
   }
 
   /* ================= MARQUEE ================= */

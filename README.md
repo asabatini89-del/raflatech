@@ -3,7 +3,7 @@
 Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, script e immagini sono in `assets/`.
 
 ## Struttura della pagina
-1. Hero: parete 3D di celle esagonali che reagisce a mouse e tocco (clic o tap = onda d'urto)
+1. Hero: video a tutto schermo in loop (ripresa termica provvisoria, generata al computer) con interfaccia da ripresa ISR e pulsante pausa
 2. Manifesto: frase che si accende parola per parola con lo scroll, più i tre pilastri aria · terra · centrale
 3. Settori: alveare 3D di 6 esagoni; lo scroll (o il tocco) cambia settore
 4. Problemi: 5 colonne che si espandono, "Oggi" → "Con Rafla"
@@ -29,5 +29,10 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 - `src/hexwall.js` è il sorgente (Three.js); `assets/js/hexwall.js` è il bundle già pronto, caricato come script classico (funziona anche aprendo il file in locale).
 - Per ricompilarlo: `npm i three esbuild` e poi
   `npx esbuild src/hexwall.js --bundle --format=iife --minify --outfile=assets/js/hexwall.js`
-- Lo stesso modulo è usato due volte: hero e sezione contatti.
-- Senza WebGL hero e contatti mostrano uno sfondo statico.
+- Il modulo è usato nella sezione contatti; senza WebGL resta uno sfondo statico.
+
+## Video dell'hero
+- File in `assets/video/`: `hero-1600.mp4` (desktop, 16:9) e `hero-720p.mp4` (telefoni, verticale 9:16), con le versioni `.webm` di riserva e i poster `.webp`.
+- Il video attuale è **provvisorio**: è una ripresa termica generata al computer, non un filmato reale. Va sostituito con riprese dei vostri sistemi.
+- Per sostituirlo basta sovrascrivere i file con gli stessi nomi (consigliati: loop di 10–20 s, senza audio, H.264, circa 2 MB per desktop e 1 MB per mobile).
+- Il video parte solo quando l'hero è visibile, si ferma quando esce dallo schermo e non parte da solo se l'utente ha chiesto di ridurre le animazioni.

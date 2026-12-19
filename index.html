@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#07090A">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jbmono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/refly6.webp" as="image">
+<link rel="preload" href="assets/video/hero-poster.webp" as="image">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
@@ -74,8 +74,16 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-label="Introduzione">
-  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-media" id="heroMedia">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/video/hero-poster.webp" aria-hidden="true" data-src-lg="assets/video/hero-1600.mp4" data-src-sm="assets/video/hero-720p.mp4" data-poster-sm="assets/video/hero-poster-p.webp"></video>
+  </div>
   <div class="hero-vignette"></div>
+
+  <div class="feed" aria-hidden="true">
+    <i class="fc fc1"></i><i class="fc fc2"></i><i class="fc fc3"></i><i class="fc fc4"></i>
+    <div class="reticle"><i></i><i></i><i></i><i></i></div>
+    <div class="feed-tag"><span class="rec">● REC</span> EO/IR · WHITE-HOT · ZOOM 12×</div>
+  </div>
 
   <div class="hud hud-tl" aria-hidden="true"><b>RAFLA//OCC</b> — centrale operativa<br>SYS <span class="ok">nominale</span> · link 5G / 5.8 GHz</div>
   <div class="hud hud-tr" aria-hidden="true"><span id="utc">UTC --:--:--</span><br><span id="coords">43.1302°N 13.5362°E</span></div>
@@ -84,23 +92,17 @@
     <div class="hero-copy" id="heroCopy">
       <div class="eyebrow mono"><span class="pip"></span>Sistemi robotici autonomi · Made in Italy</div>
       <h1 class="display split" data-split>Il presidio che non si ferma <span class="acc">mai.</span></h1>
-      <p class="lead" data-reveal style="--d:.35s">Droni, rover e hangar autonomi governati da un'unica centrale operativa. Ispezione, sorveglianza e monitoraggio continuo per difesa, infrastrutture, industria, agricoltura, ambiente ed energia.</p>
-      <div class="hero-ctas" data-reveal style="--d:.5s">
-        <a href="#contatti" class="btn btn-primary magnetic" data-demo>Richiedi una demo operativa <svg><use href="#i-arrow"/></svg></a>
-        <a href="#configura" class="btn btn-ghost magnetic">Configura la tua missione</a>
-      </div>
-    </div>
-    <div class="hero-visual" id="heroVisual">
-      <div class="drone-wrap" id="droneWrap">
-        <img class="drone" src="assets/img/refly6.webp" width="1446" height="878" alt="Esacottero industriale ReFly 6 di Rafla Tech" fetchpriority="high">
-        <div class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i>
-          <div class="tag"><b>TRK-01</b> REFLY 6 · UAS <em>● LOCK</em></div>
-          <div class="meta" id="lockMeta">IP45 · LTE/5G · PAYLOAD 6 KG</div>
+      <div class="hero-row">
+        <p class="lead" data-reveal style="--d:.35s">Droni, rover e hangar autonomi governati da un'unica centrale operativa. Ispezione, sorveglianza e monitoraggio continuo di siti critici, giorno e notte.</p>
+        <div class="hero-ctas" data-reveal style="--d:.5s">
+          <a href="#contatti" class="btn btn-primary magnetic" data-demo>Richiedi una demo operativa <svg><use href="#i-arrow"/></svg></a>
+          <a href="#configura" class="btn btn-ghost magnetic">Configura la tua missione</a>
         </div>
       </div>
     </div>
   </div>
 
+  <button type="button" class="vid-toggle mono" id="vidToggle" aria-label="Metti in pausa il video"><span class="vt-i" aria-hidden="true"></span><span class="vt-l">Pausa</span></button>
   <div class="hint" aria-hidden="true">Scorri</div>
 
   <div class="hero-stats">
