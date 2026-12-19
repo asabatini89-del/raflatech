@@ -53,5 +53,5 @@ In `index.html` CSS e JS hanno un parametro `?v=...`: a ogni modifica di quei fi
 Cartella `v2/`, online su `/raflatech/v2/`. La versione 1 resta invariata nella radice.
 - Sezioni chiare e scure alternate, meno effetti, immagini grandi.
 - Usa font, video e immagini di `assets/` (percorsi `../assets/`); file propri in `v2/` (`v2.css`, `v2.js`, `img/`).
-- Le immagini dei settori sono render Rafla su fondo "studio": per usare una foto vera sostituire l'`<img>` e aggiungere la classe `photo` al `<figure>`.
+- Foto dei settori in `v2/img/settori/` (Unsplash, licenza Unsplash, crediti nel footer). Per cambiarne una sostituire il file con lo stesso nome (1600×900) e aggiornare il credito.
 - Dopo modifiche a CSS o JS aggiornare `?v=` nei link di `v2/index.html`.

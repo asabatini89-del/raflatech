@@ -266,3 +266,15 @@ h3{font-size:clamp(26px,2.6vw,38px)}
   .sp.on{animation:none}
   *{scroll-behavior:auto}
 }
+
+/* settori con foto */
+.sp-img.photo{position:relative;aspect-ratio:16/9;overflow:hidden;background:#cfd2cc}
+.sp-img.photo>img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sp.on .sp-img.photo>img{animation:spZoom 1.6s var(--ease)}
+@keyframes spZoom{from{transform:scale(1.06)}to{transform:none}}
+.sp-tag{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:rgba(242,242,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:600;color:var(--ink);border-radius:2px}
+.sp-tag img{width:56px;height:40px;object-fit:contain;background:radial-gradient(circle,#fff,#E2E4DE);padding:3px}
+.credits{flex-basis:100%;order:3;font-size:12px;color:var(--paper3)}
+.credits a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){.sp-img.photo{aspect-ratio:4/3}.sp-tag{left:10px;bottom:10px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sp.on .sp-img.photo>img{animation:none}}
