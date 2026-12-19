@@ -36,3 +36,6 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 - Il video attuale è **provvisorio**: è una ripresa termica generata al computer, non un filmato reale. Va sostituito con riprese dei vostri sistemi.
 - Per sostituirlo basta sovrascrivere i file con gli stessi nomi (consigliati: loop di 10–20 s, senza audio, H.264, circa 2 MB per desktop e 1 MB per mobile).
 - Il video parte solo quando l'hero è visibile, si ferma quando esce dallo schermo e non parte da solo se l'utente ha chiesto di ridurre le animazioni.
+
+## Cache
+In `index.html` CSS e JS hanno un parametro `?v=...`: a ogni modifica di quei file va aggiornato, così il browser non mescola file vecchi e nuovi.
