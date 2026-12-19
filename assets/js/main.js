@@ -9,6 +9,9 @@
   const fine = matchMedia('(pointer: fine)').matches;
   const desk = () => innerWidth > 900;
   const root = document.documentElement;
+  const EN = root.lang === 'en';
+  const BASE = root.dataset.base || '';
+  const tr = (it, en) => (EN ? en : it);
 
   /* ================= DATA ================= */
   const SYS = {
@@ -78,6 +81,80 @@
     scalabilita: { name: 'Scalabilità del servizio', short: 'Scalabilità', code: 'SCL', focus: ['occ', 'hquad', 'hvtol'],
       res: o => `Dal sito pilota all'intera rete di ${o}: una sola centrale per fino a 100 connessioni tra piloti, robot e utenti.` }
   };
+
+  /* English copy: overrides the Italian data on the English page */
+  if (EN) {
+    const SYS_EN = {
+      refly4: { cat: 'UAS · Industrial quadcopter',
+        desc: 'Quadcopter for harsh environments: ILS checks, surveillance, photogrammetry, EO/IR inspections and LiDAR surveys.',
+        specs: [['Max payload', '7 kg'], ['Endurance', '44 min'], ['Datalink', '15 km'], ['Wind', '12 m/s'], ['Max speed', '15 m/s'], ['Protection', 'IP45']],
+        feats: ['Dual telemetry 5.8 GHz and 5G', 'Folding arms and propellers', 'Obstacle detection', 'FTS, parachute and ADS-B'] },
+      refly6: { cat: 'UAS · Industrial hexacopter',
+        desc: 'Hexacopter built to EU standards and ready for class marking, with quick-release payloads.',
+        specs: [['Max payload', '6 kg'], ['Endurance', '> 25 min'], ['Datalink', '> 5 km'], ['Wind', '12.5 m/s'], ['Max speed', '20 m/s'], ['Temperature', '−20/+45 °C']],
+        feats: ['LTE/5G connectivity', '22" carbon propellers', 'ASTM F3322-18 parachute', 'ADS-B and navigation camera'] },
+      vtol: { cat: 'UAS · Fixed-wing VTOL',
+        desc: 'Vertical take-off and landing, fixed-wing flight: deliveries, surveillance and inspections over long distances.',
+        specs: [['Radio datalink', '100 km'], ['Endurance', '2 h · 2.5 kg'], ['Max payload', '5 kg'], ['Speed', '20–40 m/s'], ['Wind', '50 km/h'], ['Wingspan', '2 m']],
+        feats: ['RTK for precise positioning', 'Optional satellite link', 'Full-electric propulsion', 'LTE/5G and tracking antenna'] },
+      tugv: { cat: 'UGV · Tracked rover with docking',
+        desc: 'Tracked rover with a shelter and charging station: it runs remotely or autonomously and climbs stairs and obstacles.',
+        specs: [['Max payload', '120 kg'], ['Endurance', '> 3 h'], ['Gradient', '30°'], ['Obstacle', '200 mm'], ['Control', 'Remote/autonomous'], ['Protection', 'IP65']],
+        feats: ['360° LiDAR and RTK', 'Optional robotic arm', 'Docking with UPS and weather station', 'CE marked'] },
+      hquad: { cat: 'Base · Docking station for quadcopters',
+        desc: 'Autonomous hangar for quadcopters: shelter, charging and take-off with no operator on site.',
+        specs: [['Installation', '< 10 min'], ['Charging', '< 1 h'], ['Datalink', '> 30 km'], ['Wind', '25 m/s'], ['Footprint', '2.2 × 2.2 m'], ['Protection', 'IP65']],
+        feats: ['Wind and rain weather station', 'Contact charging', 'Built-in UPS', '360° camera'] },
+      hvtol: { cat: 'Base · VTOL hangar',
+        desc: 'Transportable base for the VTOL: it opens, launches, recovers and recharges the aircraft.',
+        specs: [['Charging', '< 1 h'], ['Datalink', '> 30 km'], ['Wind', '25 m/s'], ['Footprint', '5 × 5 m'], ['Packed', '1.7 × 1.7 m'], ['Set-up', '< 1 h']],
+        feats: ['RTK for precise landings', 'Weather station', 'MAVLink protocol', 'IP65, −20 to +45 °C'] },
+      occ: { name: 'Operations centre', cat: 'Software · Operational Control Center',
+        desc: 'Planning, command and control of the whole fleet, with AI for data analysis and predictive maintenance.',
+        specs: [['Connections', 'up to 100'], ['Deployment', 'AWS or on-premise'], ['Database', 'SQL'], ['Screens', 'up to 3'], ['Protocol', 'MAVLink'], ['Access', 'Multi-user']],
+        feats: ['Air traffic and weather over the area', 'Fleet and alarm management', 'APIs for web services and ERP', 'VPN and encrypted links'] },
+      eoir: { name: 'EO/IR sensor' }, arm: { name: 'Robotic arm' }, aphp: { name: 'A-PHP payload' }
+    };
+    const SEC_EN = {
+      difesa: { name: 'Defence', code: 'DEF', obj: 'bases, perimeters and sensitive sites',
+        loadout: ['Long-range ISR reconnaissance, datalink up to 100 km', 'Autonomous take-off and charging base', 'Perimeter patrol and ground response', 'Night thermal vision and AI tracking', 'Command and control over encrypted VPN'],
+        missions: ['Perimeter surveillance', 'EO/IR ISR', 'UGV patrol', 'Encrypted comms'] },
+      infrastrutture: { name: 'Infrastructure', code: 'INF', obj: 'runways, lines and structures',
+        loadout: ['ILS checks and structural inspection', 'Surface inspection and FOD detection', 'Fixed watch with automatic charging', 'Geo-referenced missions and automatic reports'],
+        missions: ['ILS checks', 'FOD detection', 'Bridge inspection', 'LiDAR survey'] },
+      industria: { name: 'Industry', code: 'IND', obj: 'plants and production sites',
+        loadout: ['Thermal imaging of plants and roofs', 'Inspection of confined or hazardous areas', 'Remote handling and intervention', 'Scheduled missions across shifts', 'Predictive maintenance and ERP integration'],
+        missions: ['Thermography', 'Confined spaces', 'Site inventory', 'Remote intervention'] },
+      agricoltura: { name: 'Agriculture', code: 'AGR', obj: 'vineyards and row crops',
+        loadout: ['Robotic harvesting and pruning (R&D)', 'Ground platform between the rows', 'Crop health monitoring', 'Crop management and alerts'],
+        missions: ['Robotic harvesting', 'Pruning', 'Crop monitoring', 'Machine vision'] },
+      ambiente: { name: 'Environment', code: 'ENV', obj: 'land and protected areas',
+        loadout: ['Wide-area survey, 2 h endurance', 'Detailed 3D LiDAR survey', 'Remote base for repeat campaigns', 'Data archive and change over time'],
+        missions: ['Landslide and flood risk', 'Wildfire prevention', 'Coastal mapping', 'Repeat campaigns'] },
+      energia: { name: 'Energy', code: 'ENE', obj: 'lines, plants and substations',
+        loadout: ['EO/IR thermography of panels and substations', 'Linear inspection of power lines and pipelines', 'Fixed site watch', 'Predictive AI and real-time alarms'],
+        missions: ['PV thermography', 'Power lines', 'Pipelines', 'Predictive maintenance'] }
+    };
+    const PROB_EN = {
+      continuita: { name: 'Service continuity', short: 'Continuity', code: 'CNT',
+        res: o => `Continuous watch over ${o}: missions take off, return and recharge automatically, even with no operators on site.` },
+      dati: { name: 'Data reliability', short: 'Data', code: 'DAT',
+        res: o => `Geo-referenced, comparable data on ${o}: every mission is repeatable and produces an automatic report.` },
+      innovazione: { name: 'Technological innovation', short: 'Innovation', code: 'INN',
+        res: o => `An open platform for ${o}: it connects to your existing systems through APIs and grows with new payloads and AI models.` },
+      efficienza: { name: 'Effectiveness and efficiency', short: 'Efficiency', code: 'EFF',
+        res: o => `Fewer field trips and fewer risky tasks on ${o}: plan once, the control centre runs it and alerts you only when needed.` },
+      scalabilita: { name: 'Service scalability', short: 'Scalability', code: 'SCL',
+        res: o => `From the pilot site to your entire network of ${o}: one control centre for up to 100 connections between pilots, robots and users.` }
+    };
+    Object.entries(SYS_EN).forEach(([k, v]) => Object.assign(SYS[k], v));
+    Object.entries(SEC_EN).forEach(([k, v]) => {
+      const s = SECTORS[k];
+      s.loadout = s.loadout.map(([id], i) => [id, v.loadout[i]]);
+      Object.assign(s, { name: v.name, code: v.code, obj: v.obj, missions: v.missions });
+    });
+    Object.entries(PROB_EN).forEach(([k, v]) => Object.assign(PROBLEMS[k], v));
+  }
   const PKEYS = Object.keys(PROBLEMS);
   const ICON = k => `<svg aria-hidden="true"><use href="#s-${k}"/></svg>`;
   const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -169,7 +246,7 @@
     const open = !root.classList.contains('menu-open');
     root.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    burger.setAttribute('aria-label', open ? tr('Chiudi il menu', 'Close menu') : tr('Apri il menu', 'Open menu'));
     if (lenis) open ? lenis.stop() : lenis.start();
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
@@ -183,8 +260,8 @@
     document.addEventListener('pointerover', e => {
       const t = e.target.closest('a,button,[role=tab],select,input,textarea,.show-stage,.rd-blip');
       cursor.classList.toggle('hover', !!t && !t.matches('input,textarea,select'));
-      cursor._lab = t ? (t.dataset.cursor || (t.matches('.show-stage') ? 'TRASCINA' : t.matches('input,textarea,select') ? '' : 'SELEZIONA')) :
-        (e.target.closest('.contact') && !e.target.closest('.form') ? 'CLIC · IMPULSO' : null);
+      cursor._lab = t ? (t.dataset.cursor || (t.matches('.show-stage') ? tr('TRASCINA', 'DRAG') : t.matches('input,textarea,select') ? '' : tr('SELEZIONA', 'SELECT'))) :
+        (e.target.closest('.contact') && !e.target.closest('.form') ? tr('CLIC · IMPULSO', 'CLICK · PULSE') : null);
     });
     $$('.magnetic').forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -228,7 +305,7 @@
     vid.src = src;
     vid.preload = reduce ? 'metadata' : 'auto';
     vid.addEventListener('playing', () => vid.classList.add('on'));
-    const setBtn = paused => { vBtn.classList.toggle('paused', paused); $('.vt-l', vBtn).textContent = paused ? 'Riproduci' : 'Pausa'; vBtn.setAttribute('aria-label', paused ? 'Riproduci il video' : 'Metti in pausa il video'); };
+    const setBtn = paused => { vBtn.classList.toggle('paused', paused); $('.vt-l', vBtn).textContent = paused ? tr('Riproduci', 'Play') : tr('Pausa', 'Pause'); vBtn.setAttribute('aria-label', paused ? tr('Riproduci il video', 'Play the video') : tr('Metti in pausa il video', 'Pause the video')); };
     vid.addEventListener('play', () => setBtn(false)); vid.addEventListener('pause', () => setBtn(true));
     const tryPlay = () => { const p = vid.play(); p && p.catch(() => setBtn(true)); };
     vBtn.addEventListener('click', () => { if (vid.paused) { vidUser = 'play'; vid.classList.add('on'); tryPlay(); } else { vidUser = 'pause'; vid.pause(); } });
@@ -343,7 +420,7 @@
     <g class="rd-clutter">${CLUT.map(c => { const [x, y] = P(c.b, c.r); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.6"/>`; }).join('')}</g>
     <line class="rd-aim" id="rdAim" x1="0" y1="0" x2="0" y2="0"/>
     <g class="rd-hover" id="rdHoverG"><g id="rdHover"><line x1="0" y1="${-R_IN}" x2="0" y2="${-R_OUT}"/></g><text id="rdHoverT" text-anchor="middle">000°</text></g>
-    ${SKEYS.map((k, i) => { const [x, y] = P(BRG[i], DIST[i]); return `<g class="rd-blip" data-i="${i}" tabindex="0" role="button" aria-label="Settore ${SECTORS[k].name}" transform="translate(${f1(x)} ${f1(y)})">
+    ${SKEYS.map((k, i) => { const [x, y] = P(BRG[i], DIST[i]); return `<g class="rd-blip" data-i="${i}" tabindex="0" role="button" aria-label="${tr('Settore', 'Sector')} ${SECTORS[k].name}" transform="translate(${f1(x)} ${f1(y)})">
       <circle class="rd-halo" r="16"/>
       <path class="rd-lock" d="M-25 -15v-10h10M15 -25h10v10M25 15v10h-10M-15 25h-10v-10"/>
       <circle class="rd-body" r="16"/>
@@ -477,18 +554,18 @@
     $$('.cfg-prob', cfgP).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === cfg.p)));
     const items = s.loadout.map(([k, role], i) => {
       const m = SYS[k], foc = p.focus.includes(k);
-      return `<div class="lo${foc ? ' focus' : ''}" style="--i:${i}"><div class="lo-img"><img src="assets/img/${m.img}.webp" alt="" class="${m.soft ? 'soft' : ''}" loading="lazy"></div><b>${m.name}</b><span>${role}</span></div>`;
+      return `<div class="lo${foc ? ' focus' : ''}" style="--i:${i}"><div class="lo-img"><img src="${BASE}assets/img/${m.img}.webp" alt="" class="${m.soft ? 'soft' : ''}" loading="lazy"></div><b>${m.name}</b><span>${role}</span></div>`;
     }).join('');
     cfgMain.innerHTML = `
-      <div class="mono muted">Settore × criticità</div>
+      <div class="mono muted">${tr('Settore × criticità', 'Sector × challenge')}</div>
       <h3 class="display cfg-title"><span id="cfgT1">${s.name}</span><span class="x">×</span><span id="cfgT2">${p.short}</span></h3>
       <p class="cfg-result">${p.res(s.obj)}</p>
-      <div><div class="cfg-label mono"><span>Loadout consigliato</span><span class="dim">${s.loadout.length} componenti</span></div><div class="loadout">${items}</div></div>
-      <div><div class="cfg-label mono"><span>Missioni tipo</span></div><div class="chips">${s.missions.map(m => `<span class="chip">${m}</span>`).join('')}</div></div>
-      <div class="cfg-foot"><p>Configurazione di partenza: la validiamo con te in base al sito, ai vincoli normativi e alle integrazioni richieste.</p><a href="#contatti" class="btn btn-primary" id="cfgCta">Richiedi questa configurazione ${ARROW}</a></div>`;
+      <div><div class="cfg-label mono"><span>${tr('Loadout consigliato', 'Recommended loadout')}</span><span class="dim">${s.loadout.length} ${tr('componenti', 'components')}</span></div><div class="loadout">${items}</div></div>
+      <div><div class="cfg-label mono"><span>${tr('Missioni tipo', 'Typical missions')}</span></div><div class="chips">${s.missions.map(m => `<span class="chip">${m}</span>`).join('')}</div></div>
+      <div class="cfg-foot"><p>${tr('Configurazione di partenza: la validiamo con te in base al sito, ai vincoli normativi e alle integrazioni richieste.', 'A starting configuration: we validate it with you against your site, regulatory constraints and required integrations.')}</p><a href="#contatti" class="btn btn-primary" id="cfgCta">${tr('Richiedi questa configurazione', 'Request this configuration')} ${ARROW}</a></div>`;
     $('#cfgCode').textContent = code();
     if (animate) { scramble($('#cfgT1'), s.name.toUpperCase(), 520); scramble($('#cfgT2'), p.short.toUpperCase(), 620); scramble($('#cfgCode'), code(), 520); }
-    $('#cfgCta').addEventListener('click', () => prefill({ s: cfg.s, p: cfg.p, msg: `Configurazione ${code()} — ${s.name} / ${p.name}. Sistemi: ${s.loadout.map(([k]) => SYS[k].name).join(', ')}.` }));
+    $('#cfgCta').addEventListener('click', () => prefill({ s: cfg.s, p: cfg.p, msg: `${tr('Configurazione', 'Configuration')} ${code()} — ${s.name} / ${p.name}. ${tr('Sistemi', 'Systems')}: ${s.loadout.map(([k]) => SYS[k].name).join(', ')}.` }));
   }
   cfgS.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { cfg.s = b.dataset.s; renderCfg(); } });
   cfgP.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { cfg.p = b.dataset.p; renderCfg(); } });
@@ -504,7 +581,7 @@
   /* ================= SISTEMI · SHOWROOM ================= */
   const tabs = $('#sysTabs'), stImg = $('#stageImg'), stInfo = $('#stageInfo'), stView = $('#stageView');
   let stIdx = -1;
-  tabs.innerHTML = STAGE_ORDER.map((k, i) => `<button type="button" role="tab" class="sys-tab" id="tab-${k}" aria-controls="stageInfo" aria-selected="false" tabindex="-1" data-k="${i}"><img src="assets/img/${SYS[k].img}.webp" alt="" class="${SYS[k].soft ? 'soft' : ''}" loading="lazy"><span class="mono">0${i + 1} · ${SYS[k].cat.split(' · ')[0]}</span><b>${SYS[k].name}</b></button>`).join('');
+  tabs.innerHTML = STAGE_ORDER.map((k, i) => `<button type="button" role="tab" class="sys-tab" id="tab-${k}" aria-controls="stageInfo" aria-selected="false" tabindex="-1" data-k="${i}"><img src="${BASE}assets/img/${SYS[k].img}.webp" alt="" class="${SYS[k].soft ? 'soft' : ''}" loading="lazy"><span class="mono">0${i + 1} · ${SYS[k].cat.split(' · ')[0]}</span><b>${SYS[k].name}</b></button>`).join('');
   function setStage(i) {
     i = (i + STAGE_ORDER.length) % STAGE_ORDER.length;
     if (i === stIdx) return;
@@ -515,7 +592,7 @@
     stInfo.setAttribute('aria-labelledby', `tab-${k}`);
     $('#stCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(STAGE_ORDER.length).padStart(2, '0')}`;
     const swap = () => {
-      stImg.src = `assets/img/${m.img}.webp`; stImg.alt = `${m.name} — ${m.cat}`;
+      stImg.src = `${BASE}assets/img/${m.img}.webp`; stImg.alt = `${m.name} — ${m.cat}`;
       stImg.classList.toggle('soft', !!m.soft);
       if (!first && !reduce) { stImg.classList.remove('out'); stImg.classList.add('pre'); void stImg.offsetWidth; stImg.classList.remove('pre'); }
     };
@@ -528,7 +605,7 @@
       <p>${m.desc}</p>
       <div class="specs">${m.specs.map(([a, b]) => `<div class="spec"><small>${a}</small><b data-v="${b}">${b}</b></div>`).join('')}</div>
       <div class="chips">${m.feats.map(f => `<span class="chip">${f}</span>`).join('')}</div>
-      <div class="ctas"><a href="#contatti" class="btn btn-primary btn-sm" data-sheet="${k}">Richiedi scheda e quotazione ${ARROW}</a><a href="#configura" class="btn btn-ghost btn-sm">Configura</a></div>`;
+      <div class="ctas"><a href="#contatti" class="btn btn-primary btn-sm" data-sheet="${k}">${tr('Richiedi scheda e quotazione', 'Request datasheet and quote')} ${ARROW}</a><a href="#configura" class="btn btn-ghost btn-sm">${tr('Configura', 'Configure')}</a></div>`;
     if (!first) $$('.spec b', stInfo).forEach((b, n) => setTimeout(() => scramble(b, b.dataset.v, 480), n * 50));
   }
   tabs.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) setStage(+t.dataset.k); });
@@ -543,7 +620,7 @@
   stInfo.addEventListener('click', e => {
     const a = e.target.closest('[data-sheet]'); if (!a) return;
     const m = SYS[a.dataset.sheet];
-    prefill({ msg: `Richiesta di scheda tecnica e quotazione: ${m.name} (${m.cat}).` });
+    prefill({ msg: tr(`Richiesta di scheda tecnica e quotazione: ${m.name} (${m.cat}).`, `Request for datasheet and quote: ${m.name} (${m.cat}).`) });
   });
   document.addEventListener('click', e => { const a = e.target.closest('a[data-stage]'); if (a) setStage(+a.dataset.stage); });
   (() => {
@@ -563,7 +640,7 @@
     if (s) $('#f-settore').value = s;
     if (p) $('#f-problema').value = p;
     if (msg) $('#f-msg').value = msg;
-    $('#formCode').textContent = s && p ? `Rif. ${code()}` : 'Rif. scheda tecnica';
+    $('#formCode').textContent = s && p ? `${tr('Rif.', 'Ref.')} ${code()}` : tr('Rif. scheda tecnica', 'Ref. datasheet');
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -575,7 +652,7 @@
     });
     if (firstBad) { firstBad.focus(); return; }
     const name = $('#f-nome').value.trim().split(/\s+/)[0];
-    $('#okTitle').textContent = `Grazie, ${name}.`;
+    $('#okTitle').textContent = tr(`Grazie, ${name}.`, `Thank you, ${name}.`);
     form.classList.add('sent');
   });
   form.addEventListener('input', e => { const f = e.target.closest('.field,.consent'); f && f.classList.remove('err'); });
@@ -604,7 +681,7 @@
 
   /* ================= GLOBAL SCROLL STATE ================= */
   const prog = $('#progress'), hud = $('#sideHud'), mCta = $('#mobileCta');
-  const SECS = [['top', 'Intro'], ['manifesto', 'Manifesto'], ['settori', 'Settori'], ['problemi', 'Problemi'], ['configura', 'Configuratore'], ['sistemi', 'Sistemi'], ['credenziali', 'Credenziali'], ['contatti', 'Contatti']].map(([id, n], i) => ({ el: $('#' + id), n, i }));
+  const SECS = [['top', 'Intro'], ['manifesto', 'Manifesto'], ['settori', tr('Settori', 'Sectors')], ['problemi', tr('Problemi', 'Challenges')], ['configura', tr('Configuratore', 'Configurator')], ['sistemi', tr('Sistemi', 'Systems')], ['credenziali', tr('Credenziali', 'Credentials')], ['contatti', tr('Contatti', 'Contact')]].map(([id, n], i) => ({ el: $('#' + id), n, i }));
   const navLinks = $$('.nav-links a');
   const steps = $$('.step'), stepsEl = $('#steps'), contactEl = $('#contatti');
   let lastY = scrollY, curSec = -1;

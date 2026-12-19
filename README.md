@@ -39,3 +39,12 @@ Apri `index.html` nel browser (doppio clic). Nessuna dipendenza esterna: font, s
 
 ## Cache
 In `index.html` CSS e JS hanno un parametro `?v=...`: a ogni modifica di quei file va aggiornato, così il browser non mescola file vecchi e nuovi.
+
+## Versione inglese
+- `en/index.html` è la pagina inglese. Si genera da `index.html` con `python3 tools/make_en.py`, lanciato dalla cartella del sito.
+- I testi creati dallo script (settori, sistemi, configuratore, messaggi) sono in `assets/js/main.js`: la versione inglese si attiva quando la pagina ha `lang="en"`.
+- Dopo ogni modifica dei testi italiani rilancia lo script. Se un testo italiano non trova la sua traduzione, lo script si ferma e lo indica.
+
+## Logo e colore
+- Logo monocromo: il simbolo prende il colore del testo (bianco su scuro, nero su chiaro).
+- Il giallo #F2C230 è solo colore di segnale: pulsanti, stato attivo, radar, marcature. Al massimo il 5% della superficie.

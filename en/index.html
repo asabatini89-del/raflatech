@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafla Tech — Autonomous robotic systems for defence, infrastructure, industry and energy</title>
+<meta name="description" content="Autonomous drones, rovers and hangars run from a single control centre. Continuous inspection, surveillance and monitoring for defence, infrastructure, industry, agriculture, environment and energy.">
+<meta name="theme-color" content="#07090A">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jbmono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/video/hero-poster.webp" as="image">
+<link rel="alternate" hreflang="it" href="https://asabatini89-del.github.io/raflatech/">
+<link rel="alternate" hreflang="en" href="https://asabatini89-del.github.io/raflatech/en/">
+<link rel="stylesheet" href="../assets/css/style.css?v=2612191101">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0v4M8 12v4M0 8h4M12 8h4" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 20 20"><path d="M10 1.5l7 3v5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 10l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="s-difesa" viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v5.5c0 4.8-3.2 8.6-7.5 10.5-4.3-1.9-7.5-5.7-7.5-10.5V5.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="11.5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.5v2M12 14.5v2M7 11.5h2M15 11.5h2" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="s-infrastrutture" viewBox="0 0 24 24"><path d="M2 17.5h20M4 17.5V8.5M20 17.5V8.5M4 8.5c3 0 5 3.5 8 3.5s5-3.5 8-3.5M8 17.5v-6M12 17.5v-5.5M16 17.5v-6M2 21h20" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="s-industria" viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3V4h4v17M3 21h18M17 9h4v12M7 17.5h2M11 17.5h2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="s-agricoltura" viewBox="0 0 24 24"><path d="M12 21.5V11M12 13C12 8 8.5 5.5 3.5 5.5c0 4.5 3.5 7.5 8.5 7.5zM12 11c0-4.5 3.2-7 8.5-7 0 4.5-3.2 7-8.5 7zM6 21.5h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="s-ambiente" viewBox="0 0 24 24"><path d="M2 19l6.5-10 4.5 6 3-4 6 8M2 22h20M17 6.5a2.5 2.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="s-energia" viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6.5L10 22l9.5-12H13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-lines" id="bootLines">
+    <span>RAFLA//OCC — starting control centre</span>
+    <span>Telemetry link 5.8 GHz / 5G ......... <b>OK</b></span>
+    <span>Hangar · charging · weather station .. <b>OK</b></span>
+    <span>UAS / UGV fleet ...................... <b>READY</b></span>
+  </div>
+  <div class="boot-count" id="bootCount">000</div>
+  <div class="boot-bar"><i id="bootBar"></i></div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring"><i></i></div><div class="cursor-dot"></div><div class="cursor-label" id="cursorLabel"></div></div>
+
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Rafla Tech, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12.5 7v14L16 30 3.5 23V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 21l5.5-10 5.5 10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="21" r="1.6" fill="currentColor"/></svg>
+    Rafla<span>Tech</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#settori">Sectors</a>
+    <a href="#problemi">Challenges</a>
+    <a href="#configura">Configurator</a>
+    <a href="#sistemi">Systems</a>
+    <a href="#credenziali">Credentials</a>
+    <a href="#contatti">Contact</a>
+  </nav>
+  <a class="lang mono" href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>
+  <a href="#contatti" class="btn btn-primary btn-sm btn-nav magnetic" data-demo>Request a demo <svg><use href="#i-arrow"/></svg></a>
+  <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mm" href="#settori">Sectors <small>01</small></a>
+  <a class="mm" href="#problemi">Challenges <small>02</small></a>
+  <a class="mm" href="#configura">Configurator <small>03</small></a>
+  <a class="mm" href="#sistemi">Systems <small>04</small></a>
+  <a class="mm" href="#credenziali">Credentials <small>05</small></a>
+  <a class="mm" href="#contatti">Contact <small>06</small></a>
+  <a class="mm" href="../" hreflang="it" lang="it">Italiano <small>IT</small></a>
+  <a href="#contatti" class="btn btn-primary" data-demo>Request a demo <svg><use href="#i-arrow"/></svg></a>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-media" id="heroMedia">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="../assets/video/hero-poster.webp" aria-hidden="true" data-src-lg="../assets/video/hero-1600.mp4" data-src-sm="../assets/video/hero-720p.mp4" data-poster-sm="../assets/video/hero-poster-p.webp"></video>
+  </div>
+  <div class="hero-vignette"></div>
+
+  <div class="feed" aria-hidden="true">
+    <i class="fc fc1"></i><i class="fc fc2"></i><i class="fc fc3"></i><i class="fc fc4"></i>
+    <div class="reticle"><i></i><i></i><i></i><i></i></div>
+    <div class="feed-tag"><span class="rec">● REC</span> EO/IR · WHITE-HOT · ZOOM 12×</div>
+  </div>
+
+  <div class="hud hud-tl" aria-hidden="true"><b>RAFLA//OCC</b> — control centre<br>SYS <span class="ok">nominal</span> · link 5G / 5.8 GHz</div>
+  <div class="hud hud-tr" aria-hidden="true"><span id="utc">UTC --:--:--</span><br><span id="coords">43.1302°N 13.5362°E</span></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy" id="heroCopy">
+      <div class="eyebrow mono"><span class="pip"></span>Autonomous robotic systems · Made in Italy</div>
+      <h1 class="display split" data-split>The watch that never <span class="acc">stops.</span></h1>
+      <div class="hero-row">
+        <p class="lead" data-reveal style="--d:.35s">Autonomous drones, rovers and hangars run from a single control centre. Continuous inspection, surveillance and monitoring of critical sites, day and night.</p>
+        <div class="hero-ctas" data-reveal style="--d:.5s">
+          <a href="#contatti" class="btn btn-primary magnetic" data-demo>Request an operational demo <svg><use href="#i-arrow"/></svg></a>
+          <a href="#configura" class="btn btn-ghost magnetic">Configure your mission</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="vid-toggle mono" id="vidToggle" aria-label="Pause the video"><span class="vt-i" aria-hidden="true"></span><span class="vt-l">Pause</span></button>
+  <div class="hint" aria-hidden="true">Scroll</div>
+
+  <div class="hero-stats">
+    <div class="stat" data-reveal style="--d:.6s"><strong>24/7</strong><span>Continuous operation with autonomous hangars and charging</span></div>
+    <div class="stat" data-reveal style="--d:.68s"><strong><span data-count="100">100</span> km</strong><span>Radio datalink of the RF-VTOL EU3</span></div>
+    <div class="stat" data-reveal style="--d:.76s"><strong>&lt; 10 min</strong><span>Set-up time of the quadcopter hangar</span></div>
+    <div class="stat" data-reveal style="--d:.84s"><strong>IP65</strong><span>Hangars and rovers for harsh environments, −20 to +45 °C</span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Inspection <svg><use href="#i-x"/></svg> Surveillance <svg><use href="#i-x"/></svg> Photogrammetry <svg><use href="#i-x"/></svg> EO/IR thermography <svg><use href="#i-x"/></svg> 3D LiDAR survey <svg><use href="#i-x"/></svg> Predictive maintenance <svg><use href="#i-x"/></svg> Delivery <svg><use href="#i-x"/></svg> Continuous monitoring <svg><use href="#i-x"/></svg></span>
+  </div>
+</div>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="section manifesto" id="manifesto" aria-labelledby="mf-t">
+  <div class="wrap">
+    <div class="sec-head" data-inview><span class="mono idx">[00]</span><span class="mono">Manifesto</span><span class="rule"></span><span class="mono dim">Air · ground · control</span></div>
+    <h2 class="sr-only" id="mf-t">Why Rafla Tech</h2>
+    <p class="mf-text" id="mfText">People who run critical assets don't buy drones. They buy the <em>certainty</em> that the service keeps running, that the data is <em>reliable</em> and that the system <em>grows</em> with the organisation.</p>
+    <div class="pillars">
+      <a href="#sistemi" class="pillar spot" data-reveal data-stage="0">
+        <span class="mono">01 · Air</span>
+        <img src="../assets/img/vtol-eu3.webp" alt="" loading="lazy">
+        <b>Multirotor and VTOL drones</b>
+        <span>Inspection, surveillance and survey, with 15 to 100 km datalinks.</span>
+      </a>
+      <a href="#sistemi" class="pillar spot" data-reveal style="--d:.08s" data-stage="3">
+        <span class="mono">02 · Ground</span>
+        <img src="../assets/img/tugv.webp" alt="" loading="lazy">
+        <b>Tracked UGV rovers</b>
+        <span>Patrols, confined-space inspections and robotic-arm interventions.</span>
+      </a>
+      <a href="#sistemi" class="pillar spot" data-reveal style="--d:.16s" data-stage="6">
+        <span class="mono">03 · Control</span>
+        <img src="../assets/img/occ-devices.webp" alt="" loading="lazy">
+        <b>Hangars and control centre</b>
+        <span>Take-off, charging and fleet command with no operators on site.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SETTORI ================= -->
+<section class="hive" id="settori" aria-labelledby="settori-t">
+  <div class="hive-sticky">
+    <div class="wrap hive-grid">
+      <div class="hive-left">
+        <div class="sec-head" data-inview><span class="mono idx">[01]</span><span class="mono">Sectors</span><span class="rule"></span></div>
+        <h2 class="display h2 split" id="settori-t" data-split>Six sectors. One architecture.</h2>
+        <div class="radar-wrap">
+          <div class="rd-sweep" id="rdSweep" aria-hidden="true"></div>
+          <svg class="radar" id="radar" viewBox="-240 -240 480 480" role="group" aria-label="Sector radar: choose a sector"></svg>
+        </div>
+        <div class="hive-meter mono"><span id="secNow">01</span><span class="bar"><i id="secBar"></i></span><span class="dim">06</span><span class="dim hive-tip">Scroll or tap a contact</span></div>
+      </div>
+
+      <div class="hive-right" id="hivePanels">
+        <article class="sp" data-sector="difesa" id="sp-difesa">
+          <div class="sp-vis"><div class="pad"></div><img src="../assets/img/tugv.webp" alt="RF-TUGV tracked rover with robotic arm and shelter container" loading="lazy"><span class="mono vl">UGV · RF-TUGV · IP65</span></div>
+          <div class="sp-num mono"><span class="acc">01 / Defence</span><span class="dim">Security and site watch</span></div>
+          <h3 class="display sp-name">Defence</h3>
+          <p class="sp-claim">24/7 watch over bases, perimeters and sensitive sites, without exposing personnel.</p>
+          <ul>
+            <li>Autonomous perimeter surveillance, day and night</li>
+            <li><abbr title="Intelligence, Surveillance, Reconnaissance">ISR</abbr> reconnaissance with <abbr title="Electro-Optical / Infrared">EO/IR</abbr> sensors and AI tracking</li>
+            <li>Ground patrols with <abbr title="Unmanned Ground Vehicle">UGV</abbr> rovers</li>
+            <li>Encrypted communications and <abbr title="Virtual Private Network">VPN</abbr> access</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">RF-VTOL EU3</span><span class="chip">RF-TUGV</span><span class="chip">Hangar VTOL</span></div><a href="#configura" class="link" data-pick-sector="difesa">Configure for defence <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+
+        <article class="sp" data-sector="infrastrutture" id="sp-infrastrutture">
+          <div class="sp-vis"><div class="pad"></div><img src="../assets/img/refly4.webp" alt="ReFly 4 industrial quadcopter" loading="lazy"><span class="mono vl">UAS · ReFly 4 · datalink 15 km</span></div>
+          <div class="sp-num mono"><span class="acc">02 / Infrastructure</span><span class="dim">Airports · railways · bridges</span></div>
+          <h3 class="display sp-name">Infrastructure</h3>
+          <p class="sp-claim">Inspections of runways, lines and structures with repeatable, geo-referenced data.</p>
+          <ul>
+            <li><abbr title="Instrument Landing System">ILS</abbr> and airfield lighting checks</li>
+            <li><abbr title="Foreign Object Debris">FOD</abbr> and surface wear detection</li>
+            <li>Inspection of bridges, railway lines and port areas</li>
+            <li>Photogrammetry and 3D LiDAR surveys</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">ReFly 4</span><span class="chip">RF-TUGV</span><span class="chip">Hangar Quad</span></div><a href="#configura" class="link" data-pick-sector="infrastrutture">Configure for infrastructure <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+
+        <article class="sp" data-sector="industria" id="sp-industria">
+          <div class="sp-vis"><div class="pad"></div><img class="soft" src="../assets/img/hangar-quad.webp" alt="Autonomous quadcopter hangar with a drone landing" loading="lazy"><span class="mono vl">Base · Hangar Quad · charge &lt; 1 h</span></div>
+          <div class="sp-num mono"><span class="acc">03 / Industry</span><span class="dim">Plants · mines · oil &amp; gas</span></div>
+          <h3 class="display sp-name">Industry</h3>
+          <p class="sp-claim">Plant inspections and predictive maintenance without stopping production.</p>
+          <ul>
+            <li>Thermal imaging of plants, roofs and process lines</li>
+            <li>Inspection of confined or hazardous areas instead of operators</li>
+            <li>Survey and inventory of logistics, mining and oil &amp; gas sites</li>
+            <li>Remote interventions with a robotic arm</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">ReFly 6</span><span class="chip">RF-TUGV + arm</span><span class="chip">Hangar Quad</span></div><a href="#configura" class="link" data-pick-sector="industria">Configure for industry <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+
+        <article class="sp" data-sector="agricoltura" id="sp-agricoltura">
+          <div class="sp-vis"><div class="pad"></div><img src="../assets/img/payload-arm.webp" alt="Robotic arm with gripper" loading="lazy" style="--w:46%"><span class="mono vl">Payload · end-effector · patented</span></div>
+          <div class="sp-num mono"><span class="acc">04 / Agriculture</span><span class="dim">Vineyards · row crops</span></div>
+          <h3 class="display sp-name">Agriculture</h3>
+          <p class="sp-claim">Pruning, harvesting and crop monitoring with less reliance on seasonal labour.</p>
+          <ul>
+            <li>Robotic payload for grape harvesting and pruning (A-PHP project)</li>
+            <li>Machine vision that recognises ripe bunches in real time</li>
+            <li>Modules that fit existing tractors, rovers and drones</li>
+            <li>Crop health monitoring with multispectral sensors</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">Payload A-PHP</span><span class="chip">RF-TUGV</span><span class="chip">ReFly 6</span></div><a href="#configura" class="link" data-pick-sector="agricoltura">Configure for agriculture <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+
+        <article class="sp" data-sector="ambiente" id="sp-ambiente">
+          <div class="sp-vis"><div class="pad"></div><img src="../assets/img/vtol-eu3.webp" alt="RF-VTOL EU3 vertical take-off drone" loading="lazy" style="--w:86%"><span class="mono vl">UAS · RF-VTOL EU3 · 2 h endurance</span></div>
+          <div class="sp-num mono"><span class="acc">05 / Environment</span><span class="dim">Land · coasts · protected areas</span></div>
+          <h3 class="display sp-name">Environment</h3>
+          <p class="sp-claim">Large-scale land monitoring, even where field teams cannot reach.</p>
+          <ul>
+            <li>Surveys of landslide and flood-risk areas</li>
+            <li>Thermal monitoring for wildfire prevention</li>
+            <li>LiDAR mapping of coasts, riverbeds and protected areas</li>
+            <li>Repeat campaigns to compare data over time</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">RF-VTOL EU3</span><span class="chip">ReFly 4 LiDAR</span><span class="chip">Hangar VTOL</span></div><a href="#configura" class="link" data-pick-sector="ambiente">Configure for environment <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+
+        <article class="sp" data-sector="energia" id="sp-energia">
+          <div class="sp-vis"><div class="pad"></div><img src="../assets/img/hangar-vtol.webp" alt="Autonomous VTOL hangar with open roof" loading="lazy" style="--w:62%"><span class="mono vl">Base · Hangar VTOL · wind 25 m/s</span></div>
+          <div class="sp-num mono"><span class="acc">06 / Energy</span><span class="dim">Grids · renewables · pipelines</span></div>
+          <h3 class="display sp-name">Energy</h3>
+          <p class="sp-claim">Inspection of lines, plants and substations with fewer site visits and less risk.</p>
+          <ul>
+            <li>Thermal imaging of solar parks and substations</li>
+            <li>Long-distance inspection of power lines and pipelines</li>
+            <li>Fixed site watch with hangars and scheduled missions</li>
+            <li>AI-based predictive maintenance</li>
+          </ul>
+          <div class="sp-foot"><div class="chips"><span class="chip">ReFly 6 EO/IR</span><span class="chip">RF-VTOL EU3</span><span class="chip">Hangar VTOL</span></div><a href="#configura" class="link" data-pick-sector="energia">Configure for energy <svg><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEMI ================= -->
+<section class="section" id="problemi" aria-labelledby="problemi-t">
+  <div class="wrap">
+    <div class="sec-head" data-inview><span class="mono idx">[02]</span><span class="mono">Challenges to solve</span><span class="rule"></span><span class="mono dim">05 challenges</span></div>
+    <div class="keys-head">
+      <h2 class="display h2 split" id="problemi-t" data-split>What's your challenge?</h2>
+      <p class="lead" data-reveal>Five challenges we hear from people who run infrastructure, plants and sensitive sites. Pick yours and we will show you how we solve it.</p>
+    </div>
+
+    <div class="keys" id="keys" data-reveal>
+      <article class="key spot on" data-key="0">
+        <button class="key-tab" type="button" aria-expanded="true" aria-controls="kb-0"><span class="mono n">01</span><span class="kt">Service continuity</span></button>
+        <div class="key-body" id="kb-0">
+          <div class="key-big" aria-hidden="true">01</div>
+          <div class="key-today"><span class="mono">Today</span><p>“Every inspection depends on a field team, the weather and shift patterns.”</p></div>
+          <div class="key-rafla"><span class="mono acc">With Rafla</span><p><strong>Autonomous hangars</strong> with contact charging, weather station and built-in UPS: the systems take off, return and recharge on their own. <strong>Fail-safe</strong> and emergency procedures on every platform.</p>
+            <div class="kpis"><div><b>24/7</b><small>operation</small></div><div><b>&lt; 1 h</b><small>charging</small></div><div><b>IP65</b><small>hangar</small></div></div>
+            <a href="#configura" class="btn btn-primary btn-sm" data-pick-problem="continuita">Solve this challenge <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="key spot" data-key="1">
+        <button class="key-tab" type="button" aria-expanded="false" aria-controls="kb-1"><span class="mono n">02</span><span class="kt">Data reliability</span></button>
+        <div class="key-body" id="kb-1">
+          <div class="key-big" aria-hidden="true">02</div>
+          <div class="key-today"><span class="mono">Today</span><p>“Data collected by hand, in different formats, impossible to compare over time.”</p></div>
+          <div class="key-rafla"><span class="mono acc">With Rafla</span><p>Repeatable missions with <strong><abbr title="Real-Time Kinematic, centimetre-level GPS correction">RTK</abbr></strong> positioning, EO/IR, LiDAR and multispectral sensors. In-flight recording, on-board analysis and <strong>automatically generated PDF reports</strong>.</p>
+            <div class="kpis"><div><b>RTK</b><small>positioning</small></div><div><b>EO/IR</b><small>and 3D LiDAR</small></div><div><b>PDF</b><small>automatic reports</small></div></div>
+            <a href="#configura" class="btn btn-primary btn-sm" data-pick-problem="dati">Solve this challenge <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="key spot" data-key="2">
+        <button class="key-tab" type="button" aria-expanded="false" aria-controls="kb-2"><span class="mono n">03</span><span class="kt">Technological innovation</span></button>
+        <div class="key-body" id="kb-2">
+          <div class="key-big" aria-hidden="true">03</div>
+          <div class="key-today"><span class="mono">Today</span><p>“Closed technologies that don’t talk to the systems we already have.”</p></div>
+          <div class="key-rafla"><span class="mono acc">With Rafla</span><p>A <strong>modular air-ground platform</strong>, MAVLink protocol, <strong>APIs</strong> to integrate web services and ERP, AI algorithms for anomaly detection and predictive maintenance.</p>
+            <div class="kpis"><div><b>API</b><small>web and ERP</small></div><div><b>Open</b><small>MAVLink protocol</small></div><div><b>AI</b><small>predictive</small></div></div>
+            <a href="#configura" class="btn btn-primary btn-sm" data-pick-problem="innovazione">Solve this challenge <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="key spot" data-key="3">
+        <button class="key-tab" type="button" aria-expanded="false" aria-controls="kb-3"><span class="mono n">04</span><span class="kt">Effectiveness and efficiency</span></button>
+        <div class="key-body" id="kb-3">
+          <div class="key-big" aria-hidden="true">04</div>
+          <div class="key-today"><span class="mono">Today</span><p>“High operating costs and staff exposed to repetitive, risky work.”</p></div>
+          <div class="key-rafla"><span class="mono acc">With Rafla</span><p>Missions <strong>planned once</strong> and run automatically by the control centre. Fewer field trips, fewer high-risk tasks, <strong>real-time alarms</strong> so you step in only when needed.</p>
+            <div class="kpis"><div><b>3D</b><small>planning</small></div><div><b>Live</b><small>alarms</small></div><div><b>Zero</b><small>crews at height</small></div></div>
+            <a href="#configura" class="btn btn-primary btn-sm" data-pick-problem="efficienza">Solve this challenge <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="key spot" data-key="4">
+        <button class="key-tab" type="button" aria-expanded="false" aria-controls="kb-4"><span class="mono n">05</span><span class="kt">Service scalability</span></button>
+        <div class="key-body" id="kb-4">
+          <div class="key-big" aria-hidden="true">05</div>
+          <div class="key-today"><span class="mono">Today</span><p>“Pilot projects that never manage to become a service.”</p></div>
+          <div class="key-rafla"><span class="mono acc">With Rafla</span><p>From a single unit to a fleet: the control centre handles <strong>up to 100 connections</strong> between pilots, robots and users, <strong>in AWS cloud or on a local server</strong>, with multi-user access.</p>
+            <div class="kpis"><div><b>100</b><small>connections</small></div><div><b>Cloud</b><small>or on-premise</small></div><div><b>Multi</b><small>user</small></div></div>
+            <a href="#configura" class="btn btn-primary btn-sm" data-pick-problem="scalabilita">Solve this challenge <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIGURATORE ================= -->
+<section class="section config-wrap" id="configura" aria-labelledby="configura-t">
+  <div class="wrap">
+    <div class="sec-head" data-inview><span class="mono idx">[03]</span><span class="mono">Mission configurator</span><span class="rule"></span><span class="mono dim">Sector × challenge</span></div>
+    <div class="config-head">
+      <h2 class="display h2 split" id="configura-t" data-split>Configure your mission.</h2>
+      <p class="lead" data-reveal>Two choices, one starting configuration. An engineer validates it with you on your operational site.</p>
+    </div>
+
+    <div class="config">
+      <div class="cfg-ctrl">
+        <div>
+          <div class="cfg-label mono"><span>01 · Sector</span><span class="dim">Select</span></div>
+          <div class="cfg-sectors" id="cfgSectors" role="group" aria-label="Sector"></div>
+        </div>
+        <div>
+          <div class="cfg-label mono"><span>02 · Main challenge</span><span class="dim">Select</span></div>
+          <div class="cfg-problems" id="cfgProblems" role="group" aria-label="Main challenge"></div>
+        </div>
+      </div>
+
+      <div class="cfg-out spot" aria-live="polite">
+        <div class="cfg-bar mono"><span class="live">Recommended configuration</span><span id="cfgCode">RFL-DIF-01</span></div>
+        <div class="cfg-main" id="cfgMain"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SISTEMI ================= -->
+<section class="section showroom" id="sistemi" aria-labelledby="sistemi-t">
+  <div class="wrap">
+    <div class="sec-head" data-inview><span class="mono idx">[04]</span><span class="mono">Systems</span><span class="rule"></span><span class="mono dim">Air · ground · bases · software</span></div>
+    <div class="config-head">
+      <h2 class="display h2 split" id="sistemi-t" data-split>The operational ecosystem.</h2>
+      <p class="lead" data-reveal>Air and ground platforms, autonomous bases and one control centre that runs them all. Every component works with the others, in harsh environments.</p>
+    </div>
+    <div class="show">
+      <div class="show-stage" id="stageView">
+        <div class="show-name" id="stageBig" aria-hidden="true">ReFly 4</div>
+        <div class="pedestal" aria-hidden="true"><div class="ped-glow"></div><div class="ped-hex"></div><svg class="ped-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80"/></svg></div>
+        <img class="stage-img" id="stageImg" src="../assets/img/refly4.webp" alt="">
+        <div class="stage-hud"><span class="mono" id="stageCode">SYS-01</span><span class="mono dim">Drag or swipe ⟷</span></div>
+        <div class="stage-nav"><button type="button" class="sn" id="stPrev" aria-label="Previous system"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><span class="mono" id="stCount">01 / 07</span><button type="button" class="sn" id="stNext" aria-label="Next system"><svg><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="stage-info" id="stageInfo" role="tabpanel"></div>
+    </div>
+    <div class="sys-tabs" id="sysTabs" role="tablist" aria-label="Rafla Tech systems"></div>
+    <div class="payloads">
+      <div class="mono muted pl-head">Payloads and accessories</div>
+      <div class="pl spot" data-reveal><img src="../assets/img/payload-eoir.webp" alt="Gimbal with dual EO/IR sensor" loading="lazy"><div><b>Dual EO/IR sensor</b><span>Thermal analysis and AI tracking</span></div></div>
+      <div class="pl spot" data-reveal style="--d:.08s"><img src="../assets/img/payload-eo.webp" alt="Electro-optical camera on gimbal" loading="lazy"><div><b>Electro-optical camera</b><span>Zoom and automatic target tracking</span></div></div>
+      <div class="pl spot" data-reveal style="--d:.16s"><img src="../assets/img/payload-arm.webp" alt="Robotic arm" loading="lazy"><div><b>Robotic arm</b><span>Remote handling on RF-TUGV</span></div></div>
+      <div class="pl spot" data-reveal style="--d:.24s"><img src="../assets/img/gcs.webp" alt="Dual-screen ground control station" loading="lazy"><div><b>Ground control station</b><span>Dual screen, redundant telemetry</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CREDENZIALI + METODO ================= -->
+<section class="section" id="credenziali" aria-labelledby="cred-t">
+  <div class="wrap">
+    <div class="sec-head" data-inview><span class="mono idx">[05]</span><span class="mono">Credentials</span><span class="rule"></span><span class="mono dim">Quality · compliance · R&amp;D</span></div>
+    <h2 class="display h2 split" id="cred-t" data-split style="max-width:17ch;margin-bottom:clamp(36px,5vw,64px)">Italian engineering, certified and funded.</h2>
+
+    <div class="bento">
+      <article class="b b-rd spot" data-reveal>
+        <span class="mono muted">Research and development</span>
+        <strong class="b-num">€ <span data-count="816">816</span>k</strong>
+        <p>Invested in three R&amp;D projects co-funded by Italian regions, the European Union and Invitalia.</p>
+        <div class="rd-list">
+          <div class="rd"><span class="mono acc">RS-AIMS</span><div><b>Autonomous runway safety</b><span>UAVs, UGVs, 24/7 docking stations and AI for FOD detection and predictive maintenance at airports.</span><em class="mono">PR Marche FESR 2021–2027</em></div></div>
+          <div class="rd"><span class="mono acc">A-PHP</span><div><b>Autonomous harvesting and pruning</b><span>Robotic payload with machine vision and multiple end-effectors, on ground or air platforms.</span><em class="mono">PR-FESR Piemonte 2021–2027</em></div></div>
+          <div class="rd"><span class="mono acc">Brevetti+</span><div><b>Patent development</b><span>Integrated prototype of the harvesting and pruning payload, validated in the lab.</span><em class="mono">Invitalia</em></div></div>
+        </div>
+      </article>
+      <article class="b b-iso spot" data-reveal style="--d:.08s">
+        <svg class="b-ico" aria-hidden="true"><use href="#i-ok"/></svg>
+        <strong class="b-num">ISO 9001</strong>
+        <p>Certified quality management system, with an integrated quality and environmental policy.</p>
+      </article>
+      <article class="b b-pat spot" data-reveal style="--d:.16s">
+        <svg class="b-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12.5 7v14L16 30 3.5 23V9z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 16.5l3.5 3.5 6.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <strong class="b-num"><span data-count="1">1</span> patent</strong>
+        <p>Payload for fruit harvesting and pruning in row crops.</p>
+      </article>
+      <article class="b b-comp spot" data-reveal style="--d:.12s">
+        <span class="mono muted">Compliance and safety</span>
+        <ul class="comp">
+          <li><svg><use href="#i-ok"/></svg><span><b><abbr title="Flight Termination System">FTS</abbr></b> compliant with MOC Light-UAS.2511-01</span></li>
+          <li><svg><use href="#i-ok"/></svg><span><b>Parachute</b> compliant with MOC Light-UAS.2512 and ASTM F3322-18</span></li>
+          <li><svg><use href="#i-ok"/></svg><span><b><abbr title="Automatic Dependent Surveillance–Broadcast">ADS-B</abbr></b> for tracking in air traffic</span></li>
+          <li><svg><use href="#i-ok"/></svg><span><b>EU standards</b>: ReFly 6 ready for class marking, RF-TUGV CE marked</span></li>
+          <li><svg><use href="#i-ok"/></svg><span><b>IT security</b>: VPN, encrypted communications, multi-user authentication</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="method" id="metodo">
+      <div class="method-head"><h3 class="display h3">From the first site visit to an operational fleet.</h3><span class="mono dim">4 phases</span></div>
+      <div class="steps" id="steps">
+        <div class="steps-line"><i id="stepsLine"></i></div>
+        <div class="step"><span class="mono">Phase 01</span><h4>Mission analysis</h4><p>Site visit, operational requirements and regulatory constraints.</p></div>
+        <div class="step"><span class="mono">Phase 02</span><h4>Configuration</h4><p>Choice of platforms, payloads and bases to match your goals.</p></div>
+        <div class="step"><span class="mono">Phase 03</span><h4>Pilot operation</h4><p>Field validation against shared KPIs before scaling the service.</p></div>
+        <div class="step"><span class="mono">Phase 04</span><h4>Service and scale</h4><p>Fleet expansion, support and control-centre updates.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATTI ================= -->
+<section class="contact" id="contatti" aria-labelledby="contatti-t">
+  <canvas class="contact-canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+  <div class="contact-vignette" aria-hidden="true"></div>
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <div class="sec-head" data-inview><span class="mono idx">[06]</span><span class="mono">Contact</span><span class="rule"></span></div>
+      <h2 class="display h2 split" id="contatti-t" data-split>Let's talk about your <span class="acc">mission.</span></h2>
+      <ol class="next">
+        <li data-reveal><span><b>A sales engineer gets back to you</b>Not a call centre: a person who knows the systems.</span></li>
+        <li data-reveal style="--d:.08s"><span><b>We analyse your site and requirements</b>Goals, operational and regulatory constraints, integrations.</span></li>
+        <li data-reveal style="--d:.16s"><span><b>You receive a configuration proposal</b>Systems, payloads and service model for your case.</span></li>
+      </ol>
+      <div class="addr" data-reveal>
+        <span class="mono">Headquarters</span>
+        <span>Rafla S.r.l.</span>
+        <span>Via Faleriense Est 29, Piane di Montegiorgio</span>
+        <span>63833 Montegiorgio (FM) — Italy</span>
+      </div>
+    </div>
+
+    <form class="form" id="form" novalidate data-reveal>
+      <div class="form-top mono"><span class="live">Secure channel</span><span id="formCode">Ref. —</span></div>
+      <div class="field"><label for="f-nome">Full name <em>*</em></label><input id="f-nome" name="nome" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Company or organisation <em>*</em></label><input id="f-org" name="organizzazione" autocomplete="organization" required></div>
+      <div class="field"><label for="f-ruolo">Role</label><input id="f-ruolo" name="ruolo" autocomplete="organization-title"></div>
+      <div class="field"><label for="f-email">Work email <em>*</em></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-settore">Sector</label>
+        <select id="f-settore" name="settore"><option value="">Select</option><option value="difesa">Defence</option><option value="infrastrutture">Infrastructure</option><option value="industria">Industry</option><option value="agricoltura">Agriculture</option><option value="ambiente">Environment</option><option value="energia">Energy</option></select></div>
+      <div class="field"><label for="f-problema">Main challenge</label>
+        <select id="f-problema" name="problema"><option value="">Select</option><option value="continuita">Service continuity</option><option value="dati">Data reliability</option><option value="innovazione">Technological innovation</option><option value="efficienza">Effectiveness and efficiency</option><option value="scalabilita">Service scalability</option></select></div>
+      <div class="field full"><label for="f-msg">Describe the mission</label><textarea id="f-msg" name="messaggio" placeholder="E.g. monthly inspection of 40 km of line, night watch over an industrial site…"></textarea></div>
+      <label class="consent"><input type="checkbox" required name="privacy"><span>I have read the <a href="#">privacy notice</a> and agree to my data being processed so that I can be contacted. <em class="acc">*</em></span></label>
+      <div class="form-foot"><button type="submit" class="btn btn-primary magnetic">Request a call back <svg><use href="#i-arrow"/></svg></button></div>
+      <div class="form-ok" role="status">
+        <span class="mono acc">Request received</span>
+        <h3 class="display h3" id="okTitle">Thank you.</h3>
+        <p>We have received your request. A sales engineer will get back to you at the address you gave.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Rafla Tech"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12.5 7v14L16 30 3.5 23V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 21l5.5-10 5.5 10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="21" r="1.6" fill="currentColor"/></svg>Rafla<span>Tech</span></a>
+        <p>Modular robotic platform, software for autonomous mission execution and a supervision centre.</p>
+      </div>
+      <div><h5>Sectors</h5><ul><li><a href="#settori" data-go-sector="0">Defence</a></li><li><a href="#settori" data-go-sector="1">Infrastructure</a></li><li><a href="#settori" data-go-sector="2">Industry</a></li><li><a href="#settori" data-go-sector="3">Agriculture</a></li><li><a href="#settori" data-go-sector="4">Environment</a></li><li><a href="#settori" data-go-sector="5">Energy</a></li></ul></div>
+      <div><h5>Systems</h5><ul><li><a href="#sistemi" data-stage="0">ReFly 4 · ReFly 6</a></li><li><a href="#sistemi" data-stage="2">RF-VTOL EU3</a></li><li><a href="#sistemi" data-stage="3">RF-TUGV</a></li><li><a href="#sistemi" data-stage="4">Hangar</a></li><li><a href="#sistemi" data-stage="6">Control centre</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#credenziali">Credentials</a></li><li><a href="#metodo">Method</a></li><li><a href="#contatti">Contact</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Rafla Tech</div>
+    <div class="footer-bottom mono"><span>© 2026 Rafla S.r.l. · Montegiorgio (FM)</span><span>ISO 9001 certified</span></div>
+  </div>
+</footer>
+
+<div class="side-hud mono" id="sideHud" aria-hidden="true"><b id="hudIdx">00</b><span id="hudName">Intro</span></div>
+<div class="mobile-cta" id="mobileCta"><a href="#contatti" class="btn btn-primary" data-demo>Request a demo <svg><use href="#i-arrow"/></svg></a></div>
+
+<script src="../assets/vendor/lenis.min.js?v=2612191101"></script>
+<script src="../assets/js/hexwall.js?v=2612191101"></script>
+<script src="../assets/js/main.js?v=2612191101"></script>
+</body>
+</html>
