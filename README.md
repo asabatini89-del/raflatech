@@ -61,4 +61,8 @@ Cartella `v3/`, online su `/raflatech/v3/`. Contenuti della v2 con più moviment
 - Hero: il video dell'orbita (`v3/media/orbit-*.mp4`, codificato con un fotogramma chiave ogni 4 per lo scrub) avanza con lo scroll; i dati chiave salgono ai lati del sito; alla fine un esagono "inonda" la scena e porta alla sezione chiara.
 - Missione: sezione fissata con una sola forma che cambia stato (hangar → decollo → percorso → anomalia termica → report).
 - Titoli che salgono parola per parola, manifesto che si accende con lo scroll, fascia di testo cinetico, immagini dei sistemi che si aprono dal centro, contatori.
+- Settori: la sezione resta ferma e lo scroll passa da un settore all'altro (barra di avanzamento, zoom della foto).
+- Sistemi: i prodotti scorrono in orizzontale mentre si scende.
+- Centrale: zoom sulla mappa, linea di scansione e telemetria che cambia con lo scroll.
+- Perché Rafla: la voce al centro dello schermo si apre da sola. Azienda: la linea delle 4 fasi si disegna. Contatti: radar di sfondo. Footer: logotipo che scorre.
 - Con "riduci movimento" attivo le animazioni sono disattivate.

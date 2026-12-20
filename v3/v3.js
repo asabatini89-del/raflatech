@@ -174,20 +174,103 @@
     lastY = y;
   }
 
-  /* ---------- parallasse della centrale ---------- */
-  const occImg = $('.occ-fig img'), occFig = $('.occ-fig');
+  /* ---------- settori: la sezione resta ferma e lo scroll cambia settore ---------- */
+  const secSec = $('#settori'), secBar = $('#secBar'), secNum = $('#secNum');
+  const secTabs = $$('#secList [role=tab]');
+  let secIdx = 0, secLock = 0;
+  const secProgress = () => { const r = secSec.getBoundingClientRect(); return clamp(-r.top / (secSec.offsetHeight - innerHeight)); };
+  function sectorsFrame() {
+    const r = secSec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = secProgress(), n = secTabs.length;
+    const f = p * n, i = Math.min(n - 1, Math.floor(f)), lp = clamp(f - i);
+    if (secBar) secBar.style.transform = `scaleX(${p})`;
+    if (i !== secIdx && performance.now() > secLock) { secIdx = i; select(secTabs[i]); if (secNum) secNum.textContent = String(i + 1).padStart(2, '0'); }
+    const img = $('#p-' + secTabs[secIdx].dataset.s + ' .sp-img.photo>img');
+    if (img && !reduce) img.style.transform = `scale(${1.14 - lp * 0.14}) translate3d(0,${(lp - 0.5) * -3}%,0)`;
+  }
+  const goSector = i => {
+    const top = secSec.getBoundingClientRect().top + scrollY;
+    const y = top + (i + 0.15) / secTabs.length * (secSec.offsetHeight - innerHeight);
+    secLock = performance.now() + 50;
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  /* ---------- sistemi: scorrimento orizzontale ---------- */
+  const hs = $('#hs'), hsRow = $('#hsRow'), hsBar = $('#hsBar'), hsCards = $$('#hsRow .sys');
+  const sizeHs = () => { const extra = Math.max(0, hsRow.scrollWidth - innerWidth); hs.style.height = (innerHeight + extra) + 'px'; };
+  sizeHs(); addEventListener('resize', sizeHs); addEventListener('load', sizeHs);
+  function hsFrame() {
+    const r = hs.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const extra = Math.max(0, hsRow.scrollWidth - innerWidth);
+    const p = clamp(-r.top / Math.max(1, hs.offsetHeight - innerHeight));
+    hsRow.style.transform = `translate3d(${-p * extra}px,0,0)`;
+    hsBar.style.transform = `scaleX(${p})`;
+    if (reduce) return;
+    hsCards.forEach(c => {
+      const cr = c.getBoundingClientRect();
+      const k = clamp((cr.left + cr.width / 2 - innerWidth / 2) / innerWidth, -1, 1);
+      const im = $('.sys-img img', c);
+      im.style.transform = `translate3d(${k * -12}%,${Math.abs(k) * 6}%,0) rotate(${k * -4}deg) scale(${1 - Math.abs(k) * 0.12})`;
+      $('.sys-txt', c).style.opacity = 1 - Math.min(1, Math.abs(k) * 1.4) * 0.65;
+    });
+  }
+
+  /* ---------- centrale: zoom, scansione e telemetria ---------- */
+  const occImg = $('.occ-fig img'), occFig = $('.occ-fig'), scan = $('#scan');
+  const tAlt = $('#tAlt'), tVel = $('#tVel'), tBat = $('#tBat'), tWp = $('#tWp');
   function occFrame() {
-    if (reduce || !occImg) return;
+    if (!occImg) return;
     const r = occFig.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = (r.top + r.height) / (innerHeight + r.height);
-    occImg.style.transform = `translate3d(0, ${(p - 1) * 14}%, 0)`;
+    const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
+    if (!reduce) occImg.style.transform = `translate3d(0,${(p - 0.5) * -10}%,0) scale(${1.28 - p * 0.28})`;
+    scan.style.transform = `translate3d(0,${((p * 2.2) % 1) * r.height}px,0)`;
+    tAlt.textContent = Math.round(118 + Math.sin(p * 20) * 3);
+    tVel.textContent = (8 + Math.sin(p * 13) * 1.6).toFixed(1);
+    tBat.textContent = Math.round(96 - p * 14);
+    tWp.textContent = String(1 + Math.floor(p * 22)).padStart(2, '0');
+  }
+
+  /* ---------- perché rafla: si apre la voce al centro dello schermo ---------- */
+  const whyItems = $$('#why details');
+  let whyUser = 0;
+  whyItems.forEach(d => $('summary', d).addEventListener('click', () => { whyUser = performance.now() + 2500; }));
+  function whyFrame() {
+    if (performance.now() < whyUser || !whyItems.length) return;
+    const box = $('#why').getBoundingClientRect();
+    if (box.bottom < innerHeight * 0.3 || box.top > innerHeight * 0.6) return;
+    let best = null, bd = 1e9;
+    whyItems.forEach(d => { const rr = $('summary', d).getBoundingClientRect(); const dd = Math.abs(rr.top - innerHeight * 0.42); if (dd < bd) { bd = dd; best = d; } });
+    if (best && !best.open) best.open = true;
+  }
+
+  /* ---------- fasi: la linea si disegna ---------- */
+  const stepsLine = $('#stepsLine'), stepsLis = $$('#stepsList li');
+  function stepsFrame() {
+    if (!stepsLine) return;
+    const r = stepsLine.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < -400) return;
+    const p = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.45));
+    stepsLine.style.transform = `scaleX(${p})`;
+    stepsLis.forEach((li, i) => li.classList.toggle('lit', p >= (i + 0.5) / stepsLis.length));
+  }
+
+  /* ---------- footer: logotipo che scorre ---------- */
+  const fWord = $('#fWord');
+  function footFrame() {
+    if (!fWord) return;
+    const r = fWord.getBoundingClientRect();
+    if (r.top > innerHeight) return;
+    const p = clamp((innerHeight - r.top) / innerHeight);
+    fWord.style.transform = `translate3d(${-8 - p * 22}%,0,0)`;
   }
 
   /* ---------- ciclo unico ---------- */
   const loop = t => {
     if (lenis) lenis.raf(t);
-    heroFrame(); missionFrame(); bandFrame(); wordsFrame(); navFrame(); occFrame();
+    heroFrame(); missionFrame(); bandFrame(); wordsFrame(); navFrame(); sectorsFrame(); hsFrame(); occFrame(); whyFrame(); stepsFrame(); footFrame();
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -202,11 +285,11 @@
     if (innerWidth <= 1080) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
   };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
+    t.addEventListener('click', () => { select(t); goSector(i); });
     t.addEventListener('keydown', e => {
       const k = e.key, n = tabs.length;
       const j = k === 'ArrowDown' || k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowUp' || k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
-      if (j < 0) return; e.preventDefault(); select(tabs[j], true);
+      if (j < 0) return; e.preventDefault(); select(tabs[j], true); goSector(j);
     });
   });
   $('[data-sector-cta]').addEventListener('click', () => { $('#f-settore').value = current; });

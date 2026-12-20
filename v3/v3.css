@@ -464,3 +464,109 @@ h3{font-size:clamp(26px,2.6vw,38px)}
   .alt b{font-size:44px}
 }
 .scroll-cue{right:auto;left:50%;margin-left:-22px}
+
+/* =====================================================================
+   V3.1 — movimento su tutta la pagina
+   ===================================================================== */
+/* settori fissati: lo scroll cambia settore */
+.sectors{padding:0;height:620vh;position:relative}
+.sec-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:60px}
+.sec-pin>.wrap{width:100%}
+.sectors .head{margin-bottom:clamp(20px,3vh,40px)}
+.sectors .sp-img.photo{aspect-ratio:auto;height:min(46vh,520px)}
+.sp ul li{padding:7px 0}
+.sec-prog{display:flex;align-items:center;gap:12px;margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.sec-prog span:first-child{color:var(--ink);font-weight:600}
+.sec-prog i{flex:1;height:2px;background:rgba(17,20,18,.12);position:relative}
+.sec-prog b{position:absolute;inset:0;background:var(--ink);transform-origin:0;transform:scaleX(0)}
+.sp-img.photo>img{will-change:transform}
+.sectors .sp.on .sp-claim,.sectors .sp.on ul li,.sectors .sp.on .sp-sys{animation:rise .8s var(--out) both}
+.sectors .sp.on ul li:nth-child(2){animation-delay:.05s}.sectors .sp.on ul li:nth-child(3){animation-delay:.1s}.sectors .sp.on ul li:nth-child(4){animation-delay:.15s}
+.sectors .sp.on .sp-sys{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* sistemi: scorrimento orizzontale */
+.systems{padding-bottom:0}
+.systems .head{margin-bottom:0}
+.hs{position:relative}
+.hs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-row{display:flex;gap:clamp(24px,3vw,48px);padding:0 var(--pad);will-change:transform}
+.hs-row .sys{flex:0 0 min(1180px,84vw);border-top:0;padding:0;grid-template-columns:1.25fr 1fr}
+.hs-row .sys.rev .sys-img{order:0}
+.hs-row .sys-img{aspect-ratio:16/10}
+.hs-row .sys-img img{transition:none!important}
+.js .hs-row .sys-img{clip-path:none}
+.hs-prog{margin:clamp(24px,4vh,48px) var(--pad) 0;height:2px;background:rgba(255,255,255,.12)}
+.hs-prog i{display:block;height:100%;background:var(--acc);transform-origin:0;transform:scaleX(0)}
+
+/* centrale: zoom, scansione, telemetria */
+.occ-fig img{transform-origin:50% 40%}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);box-shadow:0 0 18px 2px rgba(242,194,48,.7);z-index:1;will-change:transform}
+.scan::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:120px;background:linear-gradient(0deg,rgba(242,194,48,.16),rgba(242,194,48,0))}
+.tele{position:absolute;right:var(--pad);top:96px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tele span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;background:rgba(11,13,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 10px;color:var(--paper2)}
+.tele b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* perché rafla: la voce attiva segue lo scroll */
+.acc details{transition:background-color .4s}
+.acc details[open]{background:rgba(17,20,18,.035)}
+.acc details[open] .kpi{background:var(--acc);color:#0B0A06;box-shadow:none}
+.acc details[open] .t{color:var(--ink)}
+.acc details:not([open]) .t{color:var(--ink2)}
+.acc details[open] .acc-body{animation:rise .6s var(--out)}
+
+/* fasi: linea che si disegna */
+.steps{position:relative}
+.steps-line{height:2px;background:rgba(17,20,18,.12);margin-bottom:20px}
+.steps-line i{display:block;height:100%;background:var(--ink);transform-origin:0;transform:scaleX(0)}
+.steps li{transition:transform .7s var(--out),background-color .5s,box-shadow .5s}
+.steps li.lit{transform:translateY(-8px);box-shadow:0 20px 40px rgba(17,20,18,.08)}
+.steps li.lit span{color:var(--ink)}
+.steps li span{transition:color .4s}
+
+/* contatti: radar */
+.contact{position:relative;overflow:hidden}
+.contact-grid{position:relative;z-index:1}
+.radar-bg{position:absolute;right:-12vw;top:50%;width:min(80vw,980px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.55}
+.radar-bg i{position:absolute;inset:calc(var(--n,0)*12.5%);border:1px solid rgba(255,255,255,.08);border-radius:50%}
+.radar-bg i:nth-child(2){--n:1}.radar-bg i:nth-child(3){--n:2}.radar-bg i:nth-child(4){--n:3}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,194,48,.22),rgba(242,194,48,0) 60deg,transparent);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--acc);opacity:0;animation:blip 6s var(--dl,0s) infinite}
+@keyframes blip{0%,4%{opacity:0;transform:scale(.4)}8%{opacity:1;transform:scale(1.4)}40%{opacity:.5;transform:scale(1)}70%,100%{opacity:0}}
+
+/* footer: logotipo cinetico */
+.f-word{overflow:hidden;margin:56px calc(var(--pad)*-1) 0;white-space:nowrap}
+.f-word span{display:inline-block;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(64px,13vw,220px);line-height:.85;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);will-change:transform}
+
+@media (max-width:1080px){
+  .sectors{height:560vh}
+  .sec-pin{padding-top:56px}
+  .sectors .head{margin-bottom:14px}
+  .sectors h2{font-size:clamp(26px,6.4vw,40px)}
+  .sectors .sp-img.photo{height:min(30vh,300px)}
+  .sec-prog{display:none}
+  .sp{gap:12px}
+  .hs-row .sys{flex-basis:86vw;grid-template-columns:1fr;gap:18px}
+  .hs-row .sys-img{aspect-ratio:16/9}
+  .hs-row .sys-txt p:not(.label){font-size:14.5px;margin-top:10px}
+  .hs-row .specs{margin-top:16px}
+  .hs-row .links{margin-top:16px}
+  .hs-row .sys-txt h3{font-size:24px}
+}
+@media (max-width:760px){
+  .sectors .sp ul{display:none}
+  .sectors .sp-claim{font-size:18px}
+  .tele{top:80px;left:var(--pad);justify-content:flex-start}
+  .tele span{font-size:9.5px;padding:5px 7px}
+  .radar-bg{right:-40vw;width:120vw;top:30%}
+}
+@media (max-height:760px) and (min-width:1081px){
+  .sectors .sp-img.photo{height:38vh}
+  .sectors .sp ul{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .sweep,.blip{animation:none}
+}
+.sectors .sp-img.photo>img,.sectors .sp.on .sp-img.photo>img{transition:none;animation:none}
+@media (min-width:761px){.sectors h2{max-width:none;font-size:clamp(28px,3.1vw,50px)}.sectors .sp-img.photo{height:min(40vh,460px)}.sec-pin{padding-top:64px}}

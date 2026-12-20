@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/orbit-poster.jpg" as="image">
-<link rel="stylesheet" href="v3.css?v=2612202345">
+<link rel="stylesheet" href="v3.css?v=2612210300">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
@@ -147,6 +147,7 @@
 
 <!-- ============ SETTORI ============ -->
 <section class="light sectors" id="settori" aria-labelledby="settori-t">
+  <div class="sec-pin">
   <div class="wrap">
     <div class="head">
       <p class="label rv">Settori</p>
@@ -160,6 +161,7 @@
         <button role="tab" id="t-agricoltura" aria-controls="p-agricoltura" aria-selected="false" tabindex="-1" data-s="agricoltura"><span class="n">04</span><span class="t">Agricoltura</span><svg><use href="#i-arrow"/></svg></button>
         <button role="tab" id="t-ambiente" aria-controls="p-ambiente" aria-selected="false" tabindex="-1" data-s="ambiente"><span class="n">05</span><span class="t">Ambiente</span><svg><use href="#i-arrow"/></svg></button>
         <button role="tab" id="t-energia" aria-controls="p-energia" aria-selected="false" tabindex="-1" data-s="energia"><span class="n">06</span><span class="t">Energia</span><svg><use href="#i-arrow"/></svg></button>
+        <div class="sec-prog" aria-hidden="true"><span id="secNum">01</span><i><b id="secBar"></b></i><span>06</span></div>
       </div>
 
       <div class="sec-panels">
@@ -203,6 +205,7 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- ============ FASCIA CINETICA ============ -->
@@ -220,6 +223,10 @@
       <p class="sub rv">Ogni piattaforma lavora con le altre, in ambienti ostili, senza operatori sul posto.</p>
     </div>
 
+  </div>
+  <div class="hs" id="hs">
+    <div class="hs-pin">
+      <div class="hs-row" id="hsRow">
     <article class="sys">
       <figure class="sys-img studio-d"><img src="../assets/img/refly6.webp" alt="Esacottero industriale ReFly 6" loading="lazy" style="--w:78%"></figure>
       <div class="sys-txt">
@@ -263,6 +270,9 @@
         <div class="links"><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureQuadHangar.pdf" target="_blank" rel="noopener">Hangar Quad <svg><use href="#i-arrow"/></svg></a><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureVTOLHangar.pdf" target="_blank" rel="noopener">Hangar VTOL <svg><use href="#i-arrow"/></svg></a></div>
       </div>
     </article>
+      </div>
+      <div class="hs-prog" aria-hidden="true"><i id="hsBar"></i></div>
+    </div>
   </div>
 </section>
 
@@ -270,6 +280,8 @@
 <section class="dark occ" aria-labelledby="occ-t">
   <figure class="occ-fig">
     <img src="img/occ-map.webp" alt="Schermata della centrale operativa Rafla: mappa satellitare di un sito con percorso di missione e telemetria" loading="lazy">
+    <div class="scan" id="scan" aria-hidden="true"></div>
+    <div class="tele" aria-hidden="true"><span>ALT <b id="tAlt">120</b> m</span><span>VEL <b id="tVel">8.4</b> m/s</span><span>BATT <b id="tBat">96</b>%</span><span>WP <b id="tWp">01</b>/23</span></div>
   </figure>
   <div class="wrap occ-txt">
     <p class="label rv">Software · Centrale operativa</p>
@@ -330,25 +342,26 @@
       <div>
         <h3 class="h-sm">Ricerca e sviluppo</h3>
         <ul class="rows">
-          <li><b>RS-AIMS</b><span>Sicurezza autonoma delle piste: UAV, UGV, docking station h24 e IA per i FOD.</span><em>PR Marche FESR 2021–2027</em></li>
-          <li><b>A-PHP</b><span>Vendemmia e potatura autonome con visione artificiale.</span><em>PR-FESR Piemonte 2021–2027</em></li>
-          <li><b>Brevetti+</b><span>Prototipo integrato del payload per raccolta e potatura.</span><em>Invitalia</em></li>
+          <li class="rv"><b>RS-AIMS</b><span>Sicurezza autonoma delle piste: UAV, UGV, docking station h24 e IA per i FOD.</span><em>PR Marche FESR 2021–2027</em></li>
+          <li class="rv" style="--d:.08s"><b>A-PHP</b><span>Vendemmia e potatura autonome con visione artificiale.</span><em>PR-FESR Piemonte 2021–2027</em></li>
+          <li class="rv" style="--d:.08s"><b>Brevetti+</b><span>Prototipo integrato del payload per raccolta e potatura.</span><em>Invitalia</em></li>
         </ul>
       </div>
       <div>
         <h3 class="h-sm">Conformità e sicurezza</h3>
         <ul class="rows">
-          <li><b>FTS</b><span>Conforme a MOC Light-UAS.2511-01</span></li>
-          <li><b>Paracadute</b><span>Conforme a MOC Light-UAS.2512 e ASTM F3322-18</span></li>
-          <li><b>ADS-B</b><span>Tracciamento nel traffico aereo</span></li>
-          <li><b>Sicurezza IT</b><span>VPN, comunicazioni cifrate, autenticazione multi-utente</span></li>
+          <li class="rv"><b>FTS</b><span>Conforme a MOC Light-UAS.2511-01</span></li>
+          <li class="rv" style="--d:.08s"><b>Paracadute</b><span>Conforme a MOC Light-UAS.2512 e ASTM F3322-18</span></li>
+          <li class="rv" style="--d:.08s"><b>ADS-B</b><span>Tracciamento nel traffico aereo</span></li>
+          <li class="rv" style="--d:.08s"><b>Sicurezza IT</b><span>VPN, comunicazioni cifrate, autenticazione multi-utente</span></li>
         </ul>
       </div>
     </div>
 
     <div class="steps">
       <h3 class="h-sm">Dal primo sopralluogo alla flotta operativa</h3>
-      <ol>
+      <div class="steps-line" aria-hidden="true"><i id="stepsLine"></i></div>
+      <ol id="stepsList">
         <li class="rv"><span>01</span><b>Analisi della missione</b><p>Sopralluogo, requisiti operativi e vincoli normativi del sito.</p></li>
         <li class="rv" style="--d:.06s"><span>02</span><b>Configurazione</b><p>Piattaforme, payload e basi scelti in funzione degli obiettivi.</p></li>
         <li class="rv" style="--d:.12s"><span>03</span><b>Operazione pilota</b><p>Validazione in campo con indicatori condivisi.</p></li>
@@ -360,6 +373,7 @@
 
 <!-- ============ CONTATTI ============ -->
 <section class="dark contact" id="contatti" aria-labelledby="contatti-t">
+  <div class="radar-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sweep"></span><b class="blip" style="--x:62%;--y:30%"></b><b class="blip" style="--x:30%;--y:64%;--dl:1.3s"></b><b class="blip" style="--x:74%;--y:70%;--dl:2.4s"></b></div>
   <div class="wrap contact-grid">
     <div>
       <p class="label rv">Contatti</p>
@@ -389,12 +403,13 @@
       <a href="#top" class="logo" aria-label="Rafla Tech"><svg aria-hidden="true"><use href="#i-logo"/></svg>Rafla<span>Tech</span></a>
       <nav aria-label="Piè di pagina"><a href="#settori">Settori</a><a href="#sistemi">Sistemi</a><a href="#perche">Perché Rafla</a><a href="#azienda">Azienda</a><a href="#contatti">Contatti</a></nav>
     </div>
+    <div class="f-word" aria-hidden="true"><span id="fWord">Rafla Tech · Rafla Tech · Rafla Tech</span></div>
     <div class="f-bot"><span>© 2026 Rafla S.r.l. · Montegiorgio (FM) · Certificata ISO 9001</span>
       <span class="credits">Foto dei settori su Unsplash: <a href="https://unsplash.com/photos/hthK_pGbq60" target="_blank" rel="noopener">Ales Krivec</a>, <a href="https://unsplash.com/photos/UBWnGHh-JIE" target="_blank" rel="noopener">Willian Justen de Vasconcellos</a>, <a href="https://unsplash.com/photos/Mo8l2XPCpAY" target="_blank" rel="noopener">Dan Meyers</a>, <a href="https://unsplash.com/photos/xYYBo69fvQE" target="_blank" rel="noopener">Rowan Heuvel</a>, <a href="https://unsplash.com/photos/GygPFmXGD1o" target="_blank" rel="noopener">Dan Roizer</a>, <a href="https://unsplash.com/photos/d7FbDJkJSFw" target="_blank" rel="noopener">Markus Spiske</a></span><span><a href="#">Privacy</a> · <a href="#">Cookie</a> · <a href="../">Versione 1</a> · <a href="../v2/">Versione 2</a></span></div>
   </div>
 </footer>
 
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="v3.js?v=2612202300"></script>
+<script src="v3.js?v=2612210300"></script>
 </body>
 </html>
