@@ -55,3 +55,10 @@ Cartella `v2/`, online su `/raflatech/v2/`. La versione 1 resta invariata nella 
 - Usa font, video e immagini di `assets/` (percorsi `../assets/`); file propri in `v2/` (`v2.css`, `v2.js`, `img/`).
 - Foto dei settori in `v2/img/settori/` (Unsplash, licenza Unsplash, crediti nel footer). Per cambiarne una sostituire il file con lo stesso nome (1600×900) e aggiornare il credito.
 - Dopo modifiche a CSS o JS aggiornare `?v=` nei link di `v2/index.html`.
+
+## Versione 3 (motion)
+Cartella `v3/`, online su `/raflatech/v3/`. Contenuti della v2 con più movimento:
+- Hero: il video dell'orbita (`v3/media/orbit-*.mp4`, codificato con un fotogramma chiave ogni 4 per lo scrub) avanza con lo scroll; i dati chiave salgono ai lati del sito; alla fine un esagono "inonda" la scena e porta alla sezione chiara.
+- Missione: sezione fissata con una sola forma che cambia stato (hangar → decollo → percorso → anomalia termica → report).
+- Titoli che salgono parola per parola, manifesto che si accende con lo scroll, fascia di testo cinetico, immagini dei sistemi che si aprono dal centro, contatori.
+- Con "riduci movimento" attivo le animazioni sono disattivate.

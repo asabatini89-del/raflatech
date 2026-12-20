@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafla Tech — Sistemi robotici autonomi per difesa, infrastrutture, industria ed energia</title>
+<meta name="description" content="Droni, rover e hangar autonomi governati da un'unica centrale operativa. Ispezione, sorveglianza e monitoraggio continuo per difesa, infrastrutture, industria, agricoltura, ambiente ed energia.">
+<meta name="theme-color" content="#0B0D0E">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/orbit-poster.jpg" as="image">
+<link rel="stylesheet" href="v3.css?v=2612202345">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2l12.5 7v14L16 30 3.5 23V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 21l5.5-10 5.5 10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="21" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<a class="sr-only" href="#main">Vai al contenuto</a>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Rafla Tech, torna all'inizio"><svg aria-hidden="true"><use href="#i-logo"/></svg>Rafla<span>Tech</span></a>
+  <nav class="nav-links" aria-label="Principale">
+    <a href="#missione">Missione</a>
+    <a href="#settori">Settori</a>
+    <a href="#sistemi">Sistemi</a>
+    <a href="#perche">Perché Rafla</a>
+    <a href="#azienda">Azienda</a>
+  </nav>
+  <a href="#contatti" class="btn btn-nav">Contattaci</a>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#missione">Missione</a>
+  <a href="#settori">Settori</a>
+  <a href="#sistemi">Sistemi</a>
+  <a href="#perche">Perché Rafla</a>
+  <a href="#azienda">Azienda</a>
+  <a href="#contatti">Contatti</a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO: orbita scrubbata dallo scroll ============ -->
+<section class="track" id="top" aria-labelledby="hero-t">
+  <div class="scene" aria-hidden="true">
+    <video id="orbit" muted playsinline preload="auto" poster="media/orbit-poster.jpg"
+      data-src-lg="media/orbit-1600.mp4" data-src-sm="media/orbit-720p.mp4" data-poster-sm="media/orbit-poster-p.jpg"></video>
+    <div class="scene-tint"></div>
+    <div class="reticle"><i></i><i></i><i></i><i></i><span class="rt-c"></span></div>
+    <div class="hud hud-l">SITO 01 · ORBITA DI PRESIDIO · EO/IR</div>
+    <div class="hud hud-r"><span id="brg">BRG 000°</span><span class="sep">·</span><span id="tc">T+00:00</span></div>
+    <svg class="flood" id="flood" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice"><path id="floodHex" d="M0-28L24.2-14V14L0 28-24.2 14V-14Z"/></svg>
+  </div>
+
+  <div class="content">
+    <div class="wrap hero-copy">
+      <p class="kicker ld" style="--d:.1s">Sistemi robotici autonomi · Made in Italy</p>
+      <h1 id="hero-t" class="mega"><span class="ln"><span class="ld" style="--d:.18s">Il presidio</span></span><span class="ln"><span class="ld" style="--d:.28s">che non si</span></span><span class="ln"><span class="ld" style="--d:.38s">ferma <em>mai.</em></span></span></h1>
+      <div class="hero-foot ld" style="--d:.55s">
+        <p>Droni, rover e hangar autonomi governati da un'unica centrale operativa. Ispezione, sorveglianza e monitoraggio di siti critici, giorno e notte.</p>
+        <div class="ctas">
+          <a href="#contatti" class="btn btn-acc">Richiedi una demo <svg><use href="#i-arrow"/></svg></a>
+          <a href="#missione" class="btn btn-line">Guarda una missione</a>
+        </div>
+      </div>
+      <div class="scroll-cue ld" style="--d:.8s" aria-hidden="true"><i></i>Scorri</div>
+    </div>
+
+    <div class="axis-blocks">
+      <div class="ax ax-c"><p class="ax-big">Un sito. Visto da ogni lato, in ogni momento.</p></div>
+      <div class="ax ax-l"><b data-count="24" data-suffix="/7">0/7</b><span>Operatività continua: hangar con ricarica autonoma, stazione meteo e UPS.</span></div>
+      <div class="ax ax-r"><b data-count="100" data-suffix=" km">0 km</b><span>Datalink radio del VTOL RF-VTOL EU3, per ispezioni lineari su grandi distanze.</span></div>
+      <div class="ax ax-l"><b data-count="10" data-prefix="&lt; " data-suffix=" min">&lt; 0 min</b><span>Installazione dell'hangar per quadricottero, senza opere civili.</span></div>
+      <div class="ax ax-r"><b>IP65</b><span>Hangar e rover per ambienti ostili, da −20 a +45 °C.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="light manifesto" aria-labelledby="mf-t">
+  <div class="wrap">
+    <h2 id="mf-t" class="sr-only">Chi siamo</h2>
+    <p class="label">Manifesto</p>
+    <p class="statement" id="statement">Chi gestisce asset critici non compra droni. Compra la certezza che il servizio continui, che i dati siano affidabili e che il sistema cresca con l'organizzazione.</p>
+  </div>
+</section>
+
+<!-- ============ MISSIONE: una forma che cambia stato ============ -->
+<section class="dark mission" id="missione" aria-labelledby="ms-t">
+  <div class="ms-pin">
+    <div class="wrap ms-grid">
+      <div class="ms-copy">
+        <p class="label">Come lavora</p>
+        <h2 id="ms-t">Una missione, dall'hangar al report.</h2>
+        <ol class="ms-steps" id="msSteps">
+          <li class="on"><span>01</span><div><b>Hangar pronto</b><p>Meteo, batteria e collegamento verificati in automatico.</p></div></li>
+          <li><span>02</span><div><b>Decollo autonomo</b><p>Il tetto si apre, il drone sale alla quota di missione.</p></div></li>
+          <li><span>03</span><div><b>Volo pianificato</b><p>Il percorso è sempre lo stesso: dati confrontabili nel tempo.</p></div></li>
+          <li><span>04</span><div><b>Rilevamento</b><p>Termografia EO/IR e IA segnalano l'anomalia in tempo reale.</p></div></li>
+          <li><span>05</span><div><b>Report e allarme</b><p>Il report arriva al responsabile; il drone rientra e si ricarica.</p></div></li>
+        </ol>
+        <div class="ms-bar"><i id="msBar"></i></div>
+      </div>
+
+      <div class="ms-stage" aria-hidden="true">
+        <div class="morph" id="morph" data-s="0">
+          <!-- 0 hangar -->
+          <div class="st st0">
+            <svg class="st0-ico" viewBox="0 0 32 32"><use href="#i-logo"/></svg>
+            <div><b>Hangar 01</b><small>Pronto al decollo</small></div>
+            <ul class="dots"><li>Meteo</li><li>Batteria 100%</li><li>Link 5G</li></ul>
+          </div>
+          <!-- 1 decollo -->
+          <div class="st st1">
+            <div class="gauge"><i id="gFill"></i><span class="g-mark" style="--y:25%">30</span><span class="g-mark" style="--y:50%">60</span><span class="g-mark" style="--y:75%">90</span></div>
+            <div class="alt"><b id="altV">0</b><small>m · quota di missione 120 m</small></div>
+            <svg class="drone" id="drone" viewBox="0 0 60 30"><path d="M8 8h14M38 8h14M15 8v6M45 8v6M18 14h24l-4 7H22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="17" r="2.2" fill="#F2C230"/></svg>
+          </div>
+          <!-- 2 / 3 mappa e rilevamento -->
+          <div class="st st2">
+            <img src="img/occ-map.webp" alt="" class="map">
+            <svg class="route" viewBox="0 0 1400 678" preserveAspectRatio="xMidYMid slice">
+              <path id="route" d="M720 520 L560 470 L560 380 L590 300 L600 210 L660 150 L780 140 L830 220 L800 300 L830 380 L760 470 L720 520" pathLength="1"/>
+              <g id="wps"><circle cx="560" cy="470" r="12"/><circle cx="590" cy="300" r="12"/><circle cx="660" cy="150" r="12"/><circle cx="830" cy="220" r="12"/><circle cx="830" cy="380" r="12"/></g>
+              <circle id="uav" r="16" cx="720" cy="520"/>
+            </svg>
+            <div class="hot" id="hot"><i></i><span>Anomalia termica · +18 °C</span></div>
+            <div class="map-tag" id="mapTag">Volo 3/12 · 23 punti</div>
+          </div>
+          <!-- 4 report -->
+          <div class="st st4">
+            <div class="rp-head"><b>Report ispezione</b><small>Sottostazione · 23 punti</small></div>
+            <div class="bars"><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.38"></i><i style="--h:.61"></i><i style="--h:.48"></i><i style="--h:.92" class="hi"></i><i style="--h:.52"></i><i style="--h:.44"></i></div>
+            <div class="toast" id="toast"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>PDF inviato al responsabile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTORI ============ -->
+<section class="light sectors" id="settori" aria-labelledby="settori-t">
+  <div class="wrap">
+    <div class="head">
+      <p class="label rv">Settori</p>
+      <h2 id="settori-t" class="rv">Sei settori. Un'unica architettura.</h2>
+    </div>
+    <div class="sec-grid">
+      <div class="sec-list" role="tablist" aria-label="Settori" id="secList">
+        <button role="tab" id="t-difesa" aria-controls="p-difesa" aria-selected="true" data-s="difesa"><span class="n">01</span><span class="t">Difesa</span><svg><use href="#i-arrow"/></svg></button>
+        <button role="tab" id="t-infrastrutture" aria-controls="p-infrastrutture" aria-selected="false" tabindex="-1" data-s="infrastrutture"><span class="n">02</span><span class="t">Infrastrutture</span><svg><use href="#i-arrow"/></svg></button>
+        <button role="tab" id="t-industria" aria-controls="p-industria" aria-selected="false" tabindex="-1" data-s="industria"><span class="n">03</span><span class="t">Industria</span><svg><use href="#i-arrow"/></svg></button>
+        <button role="tab" id="t-agricoltura" aria-controls="p-agricoltura" aria-selected="false" tabindex="-1" data-s="agricoltura"><span class="n">04</span><span class="t">Agricoltura</span><svg><use href="#i-arrow"/></svg></button>
+        <button role="tab" id="t-ambiente" aria-controls="p-ambiente" aria-selected="false" tabindex="-1" data-s="ambiente"><span class="n">05</span><span class="t">Ambiente</span><svg><use href="#i-arrow"/></svg></button>
+        <button role="tab" id="t-energia" aria-controls="p-energia" aria-selected="false" tabindex="-1" data-s="energia"><span class="n">06</span><span class="t">Energia</span><svg><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="sec-panels">
+        <article class="sp on" role="tabpanel" id="p-difesa" aria-labelledby="t-difesa">
+          <figure class="sp-img photo"><img src="img/settori/difesa.webp" alt="Torretta di osservazione al margine di un bosco innevato" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/tugv.webp" alt="" loading="lazy">RF-TUGV</figcaption></figure>
+          <p class="sp-claim">Presidio h24 di basi, perimetri e siti sensibili, senza esporre il personale.</p>
+          <ul><li>Sorveglianza perimetrale autonoma, di giorno e di notte</li><li>Ricognizione ISR con sensori EO/IR e tracking con IA</li><li>Pattugliamento terrestre con rover UGV</li><li>Comunicazioni cifrate e accesso via VPN</li></ul>
+          <p class="sp-sys">RF-VTOL EU3 · RF-TUGV · Hangar VTOL</p>
+        </article>
+        <article class="sp" role="tabpanel" id="p-infrastrutture" aria-labelledby="t-infrastrutture" hidden>
+          <figure class="sp-img photo"><img src="img/settori/infrastrutture.webp" alt="Viadotto ferroviario ad arco visto dall'alto, con un treno in transito" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/refly4.webp" alt="" loading="lazy">ReFly 4</figcaption></figure>
+          <p class="sp-claim">Ispezioni di piste, linee e opere con dati ripetibili e georeferenziati.</p>
+          <ul><li>Verifica ILS e degli impianti luminosi aeroportuali</li><li>Rilevamento di FOD e del degrado delle superfici</li><li>Ispezione di ponti, linee ferroviarie e aree portuali</li><li>Fotogrammetria e rilievi LiDAR 3D</li></ul>
+          <p class="sp-sys">ReFly 4 · RF-TUGV · Hangar Quad</p>
+        </article>
+        <article class="sp" role="tabpanel" id="p-industria" aria-labelledby="t-industria" hidden>
+          <figure class="sp-img photo"><img src="img/settori/industria.webp" alt="Diga ripresa dall'alto con un drone" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/hangar-quad.webp" alt="" loading="lazy">Hangar Quad</figcaption></figure>
+          <p class="sp-claim">Ispezioni d'impianto e manutenzione predittiva senza fermare la produzione.</p>
+          <ul><li>Termografia di impianti, coperture e linee di processo</li><li>Ispezione di aree confinate o pericolose al posto degli operatori</li><li>Rilievo e inventario di siti logistici, estrattivi e oil &amp; gas</li><li>Interventi remoti con braccio robotico</li></ul>
+          <p class="sp-sys">ReFly 6 · RF-TUGV con braccio · Hangar Quad</p>
+        </article>
+        <article class="sp" role="tabpanel" id="p-agricoltura" aria-labelledby="t-agricoltura" hidden>
+          <figure class="sp-img photo"><img src="img/settori/agricoltura.webp" alt="Vigneti e colline al tramonto" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/payload-arm.webp" alt="" loading="lazy">Payload A-PHP</figcaption></figure>
+          <p class="sp-claim">Potatura, raccolta e monitoraggio delle colture con meno dipendenza dalla manodopera stagionale.</p>
+          <ul><li>Payload robotico per vendemmia e potatura (progetto A-PHP)</li><li>Visione artificiale per riconoscere i grappoli maturi</li><li>Moduli montabili su trattori, rover e droni esistenti</li><li>Monitoraggio dello stato vegetativo con sensori multispettrali</li></ul>
+          <p class="sp-sys">Payload A-PHP · RF-TUGV · ReFly 6</p>
+        </article>
+        <article class="sp" role="tabpanel" id="p-ambiente" aria-labelledby="t-ambiente" hidden>
+          <figure class="sp-img photo"><img src="img/settori/ambiente.webp" alt="Fiume che attraversa una foresta, vista aerea" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/vtol-eu3.webp" alt="" loading="lazy">RF-VTOL EU3</figcaption></figure>
+          <p class="sp-claim">Monitoraggio del territorio su larga scala, anche dove le squadre non arrivano.</p>
+          <ul><li>Rilievo di aree a rischio idrogeologico e frane</li><li>Monitoraggio termico per la prevenzione degli incendi</li><li>Mappatura LiDAR di coste, alvei e aree protette</li><li>Campagne ripetute per confrontare i dati nel tempo</li></ul>
+          <p class="sp-sys">RF-VTOL EU3 · ReFly 4 LiDAR · Hangar VTOL</p>
+        </article>
+        <article class="sp" role="tabpanel" id="p-energia" aria-labelledby="t-energia" hidden>
+          <figure class="sp-img photo"><img src="img/settori/energia.webp" alt="Parco fotovoltaico visto dall'alto" loading="lazy" width="1600" height="900"><figcaption class="sp-tag"><img src="../assets/img/hangar-vtol.webp" alt="" loading="lazy">Hangar VTOL</figcaption></figure>
+          <p class="sp-claim">Ispezione di linee, parchi e sottostazioni con meno uscite e meno rischio.</p>
+          <ul><li>Termografia di parchi fotovoltaici e sottostazioni</li><li>Ispezione di elettrodotti e pipeline su lunghe distanze</li><li>Presidio fisso con hangar e missioni programmate</li><li>Manutenzione predittiva basata su IA</li></ul>
+          <p class="sp-sys">ReFly 6 EO/IR · RF-VTOL EU3 · Hangar VTOL</p>
+        </article>
+        <a href="#contatti" class="more" data-sector-cta>Parla con noi del tuo settore <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FASCIA CINETICA ============ -->
+<div class="band" aria-hidden="true">
+  <div class="band-row" data-dir="-1"><span>Ispezione</span><i></i><span class="o">Sorveglianza</span><i></i><span>Rilievo LiDAR</span><i></i><span class="o">Termografia</span><i></i><span>Ispezione</span><i></i><span class="o">Sorveglianza</span><i></i><span>Rilievo LiDAR</span><i></i><span class="o">Termografia</span><i></i></div>
+  <div class="band-row" data-dir="1"><span class="o">Aria</span><i></i><span>Terra</span><i></i><span class="o">Centrale</span><i></i><span>H24</span><i></i><span class="o">Aria</span><i></i><span>Terra</span><i></i><span class="o">Centrale</span><i></i><span>H24</span><i></i></div>
+</div>
+
+<!-- ============ SISTEMI ============ -->
+<section class="dark systems" id="sistemi" aria-labelledby="sistemi-t">
+  <div class="wrap">
+    <div class="head">
+      <p class="label rv">Sistemi</p>
+      <h2 id="sistemi-t" class="rv">Aria, terra e una centrale che li governa.</h2>
+      <p class="sub rv">Ogni piattaforma lavora con le altre, in ambienti ostili, senza operatori sul posto.</p>
+    </div>
+
+    <article class="sys">
+      <figure class="sys-img studio-d"><img src="../assets/img/refly6.webp" alt="Esacottero industriale ReFly 6" loading="lazy" style="--w:78%"></figure>
+      <div class="sys-txt">
+        <p class="label">UAS · Multirotore</p>
+        <h3>ReFly 4 e ReFly 6</h3>
+        <p>Quadricottero ed esacottero industriali per ispezione, sorveglianza, fotogrammetria e rilievi LiDAR. Payload a sgancio rapido, FTS, paracadute e ADS-B.</p>
+        <dl class="specs"><div><dt>Payload</dt><dd>fino a 7 kg</dd></div><div><dt>Autonomia</dt><dd>44 min</dd></div><div><dt>Datalink</dt><dd>15 km</dd></div></dl>
+        <div class="links"><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureReFly4.pdf" target="_blank" rel="noopener">Scheda ReFly 4 <svg><use href="#i-arrow"/></svg></a><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureEsa.pdf" target="_blank" rel="noopener">Scheda ReFly 6 <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="sys rev">
+      <figure class="sys-img studio-d"><img src="../assets/img/vtol-eu3-top.webp" alt="Drone VTOL ad ala fissa RF-VTOL EU3 visto dall'alto" loading="lazy" style="--w:56%"></figure>
+      <div class="sys-txt">
+        <p class="label">UAS · VTOL ad ala fissa</p>
+        <h3>RF-VTOL EU3</h3>
+        <p>Decollo e atterraggio verticale, volo ad ala fissa: consegne, sorveglianza e ispezioni lineari su grandi distanze. Propulsione full-electric e RTK.</p>
+        <dl class="specs"><div><dt>Datalink</dt><dd>100 km</dd></div><div><dt>Autonomia</dt><dd>2 h</dd></div><div><dt>Payload</dt><dd>5 kg</dd></div></dl>
+        <div class="links"><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/Brochure_RF_VTOL_EU3_090125.pdf" target="_blank" rel="noopener">Scheda tecnica <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="sys">
+      <figure class="sys-img studio-d"><img src="../assets/img/tugv.webp" alt="Rover cingolato RF-TUGV con braccio robotico" loading="lazy" style="--w:44%"></figure>
+      <div class="sys-txt">
+        <p class="label">UGV · Rover cingolato</p>
+        <h3>RF-TUGV</h3>
+        <p>Rover con stazione di ricovero e ricarica: opera in remoto o in autonomia, supera scale e ostacoli e monta un braccio robotico per gli interventi.</p>
+        <dl class="specs"><div><dt>Payload</dt><dd>120 kg</dd></div><div><dt>Autonomia</dt><dd>&gt; 3 h</dd></div><div><dt>Protezione</dt><dd>IP65 · CE</dd></div></dl>
+        <div class="links"><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureDockingUGV.pdf" target="_blank" rel="noopener">Scheda tecnica <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="sys rev">
+      <figure class="sys-img studio-d"><img src="../assets/img/hangar-quad.webp" alt="Hangar autonomo per quadricottero" loading="lazy" style="--w:80%"></figure>
+      <div class="sys-txt">
+        <p class="label">Basi · Hangar autonomi</p>
+        <h3>Hangar Quad e Hangar VTOL</h3>
+        <p>Ricovero, ricarica e decollo senza operatore sul posto. Stazione meteo, UPS interno e RTK per atterraggi precisi.</p>
+        <dl class="specs"><div><dt>Installazione</dt><dd>&lt; 10 min</dd></div><div><dt>Ricarica</dt><dd>&lt; 1 h</dd></div><div><dt>Vento</dt><dd>25 m/s</dd></div></dl>
+        <div class="links"><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureQuadHangar.pdf" target="_blank" rel="noopener">Hangar Quad <svg><use href="#i-arrow"/></svg></a><a class="tlink" href="https://www.rafla.tech/wp-content/uploads/2025/10/BrochureVTOLHangar.pdf" target="_blank" rel="noopener">Hangar VTOL <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CENTRALE (immagine a tutta larghezza) ============ -->
+<section class="dark occ" aria-labelledby="occ-t">
+  <figure class="occ-fig">
+    <img src="img/occ-map.webp" alt="Schermata della centrale operativa Rafla: mappa satellitare di un sito con percorso di missione e telemetria" loading="lazy">
+  </figure>
+  <div class="wrap occ-txt">
+    <p class="label rv">Software · Centrale operativa</p>
+    <h2 id="occ-t" class="rv">Una centrale. Tutta la flotta.</h2>
+    <p class="rv">Pianificazione, comando e controllo di droni, rover e hangar da un'unica interfaccia, in cloud AWS o su server locale. IA per l'analisi dei dati, allarmi in tempo reale e API verso i vostri sistemi.</p>
+    <dl class="specs specs-4 rv"><div><dt>Connessioni</dt><dd>fino a 100</dd></div><div><dt>Installazione</dt><dd>cloud o locale</dd></div><div><dt>Protocollo</dt><dd>MAVLink</dd></div><div><dt>Integrazione</dt><dd>API web ed ERP</dd></div></dl>
+  </div>
+</section>
+
+<!-- ============ PERCHÉ RAFLA ============ -->
+<section class="light why" id="perche" aria-labelledby="perche-t">
+  <div class="wrap">
+    <div class="head">
+      <p class="label rv">Perché Rafla</p>
+      <h2 id="perche-t" class="rv">Cinque problemi che risolviamo.</h2>
+      <p class="sub rv">Le criticità che sentiamo da chi gestisce infrastrutture, impianti e siti sensibili.</p>
+    </div>
+    <div class="acc" id="why">
+      <details class="rv" open>
+        <summary><span class="n">01</span><span class="t">Continuità del servizio</span><span class="kpi">24/7</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="acc-body"><p class="today">«Ogni ispezione dipende da una squadra in campo, dal meteo e dai turni.»</p><p>Hangar autonomi con ricarica a contatto, stazione meteo e UPS interno: i sistemi decollano, rientrano e si ricaricano da soli. Procedure fail-safe e di emergenza su ogni piattaforma.</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="n">02</span><span class="t">Affidabilità dei dati</span><span class="kpi">RTK</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="acc-body"><p class="today">«Dati raccolti a mano, in formati diversi, impossibili da confrontare nel tempo.»</p><p>Missioni ripetibili con posizionamento RTK, sensori EO/IR, LiDAR e multispettrali. Registrazione in volo, analisi a bordo e report PDF generati in automatico.</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="n">03</span><span class="t">Innovazione tecnologica</span><span class="kpi">API</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="acc-body"><p class="today">«Tecnologie chiuse, che non dialogano con i sistemi che abbiamo già.»</p><p>Piattaforma modulare aria-terra, protocollo MAVLink, API per integrare servizi web ed ERP, algoritmi di IA per il rilevamento di anomalie e la manutenzione predittiva.</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="n">04</span><span class="t">Efficacia ed efficienza</span><span class="kpi">Live</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="acc-body"><p class="today">«Costi operativi alti e personale esposto ad attività ripetitive e rischiose.»</p><p>Missioni pianificate una volta ed eseguite in automatico dalla centrale operativa. Meno uscite in campo, meno attività ad alto rischio, allarmi in tempo reale per intervenire solo quando serve.</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="n">05</span><span class="t">Scalabilità del servizio</span><span class="kpi">100</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="acc-body"><p class="today">«Progetti pilota che non riescono mai a diventare un servizio.»</p><p>Dalla singola unità alla flotta: la centrale operativa gestisce fino a 100 connessioni tra piloti, robot e utenti, in cloud AWS o su server locale, con accesso multi-utente.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AZIENDA ============ -->
+<section class="light company" id="azienda" aria-labelledby="azienda-t">
+  <div class="wrap">
+    <div class="head">
+      <p class="label rv">Azienda</p>
+      <h2 id="azienda-t" class="rv">Ingegneria italiana, certificata e finanziata.</h2>
+    </div>
+    <dl class="figs">
+      <div class="rv"><dt data-count="816" data-prefix="€ " data-suffix="k">€ 816k</dt><dd>Investiti in tre progetti di R&amp;S cofinanziati da Regioni, Unione europea e Invitalia</dd></div>
+      <div class="rv" style="--d:.06s"><dt>ISO 9001</dt><dd>Sistema di gestione per la qualità certificato</dd></div>
+      <div class="rv" style="--d:.12s"><dt data-count="1" data-suffix=" brevetto">1 brevetto</dt><dd>Payload per raccolta e potatura in coltivazioni a filare</dd></div>
+      <div class="rv" style="--d:.18s"><dt>CE</dt><dd>RF-TUGV marcato CE, ReFly 6 pronto per la marcatura di classe UE</dd></div>
+    </dl>
+
+    <div class="cols">
+      <div>
+        <h3 class="h-sm">Ricerca e sviluppo</h3>
+        <ul class="rows">
+          <li><b>RS-AIMS</b><span>Sicurezza autonoma delle piste: UAV, UGV, docking station h24 e IA per i FOD.</span><em>PR Marche FESR 2021–2027</em></li>
+          <li><b>A-PHP</b><span>Vendemmia e potatura autonome con visione artificiale.</span><em>PR-FESR Piemonte 2021–2027</em></li>
+          <li><b>Brevetti+</b><span>Prototipo integrato del payload per raccolta e potatura.</span><em>Invitalia</em></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h-sm">Conformità e sicurezza</h3>
+        <ul class="rows">
+          <li><b>FTS</b><span>Conforme a MOC Light-UAS.2511-01</span></li>
+          <li><b>Paracadute</b><span>Conforme a MOC Light-UAS.2512 e ASTM F3322-18</span></li>
+          <li><b>ADS-B</b><span>Tracciamento nel traffico aereo</span></li>
+          <li><b>Sicurezza IT</b><span>VPN, comunicazioni cifrate, autenticazione multi-utente</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h3 class="h-sm">Dal primo sopralluogo alla flotta operativa</h3>
+      <ol>
+        <li class="rv"><span>01</span><b>Analisi della missione</b><p>Sopralluogo, requisiti operativi e vincoli normativi del sito.</p></li>
+        <li class="rv" style="--d:.06s"><span>02</span><b>Configurazione</b><p>Piattaforme, payload e basi scelti in funzione degli obiettivi.</p></li>
+        <li class="rv" style="--d:.12s"><span>03</span><b>Operazione pilota</b><p>Validazione in campo con indicatori condivisi.</p></li>
+        <li class="rv" style="--d:.18s"><span>04</span><b>Servizio e scala</b><p>Estensione della flotta, assistenza e aggiornamenti.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="dark contact" id="contatti" aria-labelledby="contatti-t">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="label rv">Contatti</p>
+      <h2 id="contatti-t" class="rv">Parliamo della tua missione.</h2>
+      <p class="sub rv">Ti ricontatta un ingegnere commerciale, non un call center. Analizziamo sito e requisiti e ti mandiamo una proposta di configurazione.</p>
+      <address class="addr rv">Rafla S.r.l.<br>Via Faleriense Est 29, Piane di Montegiorgio<br>63833 Montegiorgio (FM), Italia</address>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field"><label for="f-nome">Nome e cognome *</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Azienda o ente *</label><input id="f-org" name="organizzazione" autocomplete="organization" required></div>
+      <div class="field"><label for="f-email">Email di lavoro *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-settore">Settore</label>
+        <select id="f-settore" name="settore"><option value="">Seleziona</option><option value="difesa">Difesa</option><option value="infrastrutture">Infrastrutture</option><option value="industria">Industria</option><option value="agricoltura">Agricoltura</option><option value="ambiente">Ambiente</option><option value="energia">Energia</option></select></div>
+      <div class="field full"><label for="f-msg">Descrivi la missione</label><textarea id="f-msg" name="messaggio" rows="4" placeholder="Es. ispezione mensile di 40 km di linea, presidio notturno di un sito industriale…"></textarea></div>
+      <label class="consent full"><input type="checkbox" required name="privacy"><span>Ho letto l'<a href="#">informativa privacy</a> e acconsento a essere ricontattato. *</span></label>
+      <div class="full"><button type="submit" class="btn btn-acc">Richiedi un contatto <svg><use href="#i-arrow"/></svg></button></div>
+      <div class="form-ok" role="status"><h3>Grazie.</h3><p>Abbiamo ricevuto la tua richiesta. Un ingegnere commerciale ti ricontatterà all'indirizzo indicato.</p></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <a href="#top" class="logo" aria-label="Rafla Tech"><svg aria-hidden="true"><use href="#i-logo"/></svg>Rafla<span>Tech</span></a>
+      <nav aria-label="Piè di pagina"><a href="#settori">Settori</a><a href="#sistemi">Sistemi</a><a href="#perche">Perché Rafla</a><a href="#azienda">Azienda</a><a href="#contatti">Contatti</a></nav>
+    </div>
+    <div class="f-bot"><span>© 2026 Rafla S.r.l. · Montegiorgio (FM) · Certificata ISO 9001</span>
+      <span class="credits">Foto dei settori su Unsplash: <a href="https://unsplash.com/photos/hthK_pGbq60" target="_blank" rel="noopener">Ales Krivec</a>, <a href="https://unsplash.com/photos/UBWnGHh-JIE" target="_blank" rel="noopener">Willian Justen de Vasconcellos</a>, <a href="https://unsplash.com/photos/Mo8l2XPCpAY" target="_blank" rel="noopener">Dan Meyers</a>, <a href="https://unsplash.com/photos/xYYBo69fvQE" target="_blank" rel="noopener">Rowan Heuvel</a>, <a href="https://unsplash.com/photos/GygPFmXGD1o" target="_blank" rel="noopener">Dan Roizer</a>, <a href="https://unsplash.com/photos/d7FbDJkJSFw" target="_blank" rel="noopener">Markus Spiske</a></span><span><a href="#">Privacy</a> · <a href="#">Cookie</a> · <a href="../">Versione 1</a> · <a href="../v2/">Versione 2</a></span></div>
+  </div>
+</footer>
+
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="v3.js?v=2612202300"></script>
+</body>
+</html>
